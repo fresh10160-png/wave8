@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "wave-8",
+  "name": "WAVE-8",
+  "author": "Juso",
+  "license": "MPL-2.0",
+  "tagline": "an eight-voice wavetable synth after the PPG Wave 2.2",
+  "description": "One synth: eight voices of two wavetable oscillators each, after the PPG Wave 2.2: its clock, its 8-bit converter, its straight envelopes, its numbers and codes.",
+  "tags": ["synth"],
+  "install": "https://fresh10160-png.github.io/wave8/install/",
+  "site": "https://fresh10160-png.github.io/wave8/",
+  "source": "https://github.com/fresh10160-png/wave8",
+  "screenshot": "docs/img/home.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "backup"]
+  },
+  "credits": "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. Not affiliated with PPG, Waldorf or M-VAVE."
+}

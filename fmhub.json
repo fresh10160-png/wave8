@@ -1,0 +1,12 @@
+{
+  "displayname": "WAVE-8",
+  "what": "One synth, after the PPG Wave 2.2: eight voices of two 8-bit wavetable oscillators on the original's 184 kHz clock, straight envelopes, an SSM 2044 type ladder filter, and its codes and 0-63 numbers on the screen. 38 tables, 44 sounds, arpeggiator, 64-step patterns with wave and cutoff per step.",
+  "author": "Juso",
+  "kinds": ["synth"],
+  "devices": ["m-vave-fm-1"],
+  "play": "https://fresh10160-png.github.io/wave8/emu/",
+  "cheat": "https://fresh10160-png.github.io/wave8/manual/",
+  "image": "docs/img/home.png",
+  "color": "#7FD0FF",
+  "sounds": "own: wavetables computed from formulas by app/tools/make_tables.py; no samples, no ROM data"
+}

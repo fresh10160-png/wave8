@@ -1,0 +1,65 @@
+wait 900
+shot home.png
+key 2 down 100
+key 6 down 100
+key 9 down 100
+wait 700
+shot play.png
+key 2 up
+key 6 up
+key 9 up
+tap HOME
+wait 60
+shot filter.png
+tap EDIT
+wait 60
+shot osc.png
+tap ENV
+key 4 down 100
+wait 200
+shot env1.png
+key 4 up
+tap LFO
+wait 60
+shot lfo.png
+tap GLO
+wait 60
+shot glo.png
+tap HOME
+tap REC
+wait 50
+key 0 down 90
+key 4 down 90
+key 7 down 90
+wait 30
+key 0 up
+key 4 up
+key 7 up
+wait 30
+tap SEL
+wait 30
+tapkey 5 80
+wait 30
+tapkey 9 110
+wait 60
+tap SEQ
+wait 80
+shot steprec.png
+tap REC
+tap PLAY
+wait 300
+key w0 down
+turn K3 30 5
+turn K4 40 5
+wait 60
+shot seqstep.png
+key w0 up
+tapkey w8
+wait 200
+shot seq.png
+tap PLAY
+tap HOME
+tap SAVE
+turn K3 3
+wait 60
+shot save.png

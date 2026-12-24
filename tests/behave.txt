@@ -1,0 +1,225 @@
+# app/build/host/wave-8_host tests/behave.txt OUT: what the instrument does, checked (exit 1 on a mismatch)
+wait 900
+expect playing 0
+expect page 0
+# --- a key sounds and stops
+key 5 down 100
+wait 60
+expect voices 1
+expect_out USB 90 3A 64
+key 5 up
+wait 6000
+expect voices 0
+# --- OCT- + OCT+ silences held notes
+midi 90 40 64
+midi 90 43 64
+wait 50
+expect voices 2
+press OCT-
+press OCT+
+wait 200
+release OCT-
+release OCT+
+wait 400
+expect voices 0
+# the two together do not move the octave
+expect octave 0
+key 0 down
+wait 40
+expect_out USB 90 35 64
+key 0 up
+wait 100
+# --- step recording: a chord, a rest, a note
+tap SEQ
+turn ALGO 7
+expect pattern 7
+tap SEL
+tap SEL
+wait 50
+expect note0 0
+tap HOME
+tap REC
+key 0 down 90
+key 4 down 90
+key 7 down 90
+wait 40
+key 0 up
+key 4 up
+key 7 up
+wait 40
+tap SEL
+wait 40
+tapkey 9 100
+wait 60
+expect note0 53
+expect note1 0
+expect note2 62
+tap REC
+# --- the sequencer plays it
+out
+tap PLAY
+wait 300
+expect playing 1
+expect voices >0
+# --- live recording with a wave and a cutoff move
+tap REC
+turn K1 5 20
+turn K3 5 20
+wait 200
+tap REC
+tap PLAY
+wait 60
+expect playing 0
+# --- a step's own values on the SEQ page
+tap SEQ
+key w4 down
+turn K3 4 30
+wait 40
+expect wave4 >-1
+key w4 up
+wait 30
+key w5 down
+turn K4 4 30
+wait 40
+expect cut5 >-1
+key w5 up
+wait 30
+# --- save (SEQ: patterns and settings), power off and on
+tap SAVE
+wait 300
+power
+wait 900
+expect pattern 7
+expect note0 53
+expect note2 62
+expect wave4 >-1
+expect cut5 >-1
+# --- a clock from outside: Start, clocks at 21 ms (119 bpm), Stop
+midi TRS FA 00 00
+clock 48 21
+expect ext 1
+expect playing 1
+expect bpm >116
+expect bpm <122
+midi FC 00 00
+wait 100
+expect playing 0
+wait 3000
+expect ext 0
+# --- the phone records over USB: the speaker rests, the recording does not
+turn PRESET 1
+wait 100
+wav spk.wav
+midi 90 40 64
+wait 500
+expect spk_off 0
+usb_rec usb.wav
+wait 1000
+expect spk_off 1
+usb_recstop
+wait 1000
+expect spk_off 0
+midi 80 40 00
+wavstop
+# --- settings keep themselves in a quiet moment
+tap GLO
+wait 5000
+turn K1 -1
+wait 6000
+usb_rec usb2.wav
+wait 200
+expect spk_off 0
+usb_recstop
+power
+wait 900
+usb_rec usb3.wav
+wait 200
+expect spk_off 0
+usb_recstop
+tap GLO
+turn K1 1
+wait 6000
+# --- the numbers move in the original's steps
+tap ENV
+turn K2 1
+wait 30
+expect decay1 >51
+tap HOME
+# --- SEL held: the eight SEMITs move together
+tap SEL
+tap SEL
+tap SEL
+expect page 18
+press SEL
+turn K1 -3 90
+release SEL
+wait 30
+expect semi1 -3
+expect semi8 -3
+# --- a sound kept under a name, there after a power-off
+tap HOME
+turn PRESET 60
+wait 60
+expect prog 61
+turn PRESET -60
+turn K1 9 20
+wait 30
+expect wavesosc >0
+tap SAVE
+turn K1 2
+wait 50
+shot savepage.png
+tap SAVE
+wait 300
+expect prog 46
+power
+wait 900
+expect prog 46
+shot saved.png
+# --- and one in the second bank
+tap HOME
+tap SAVE
+turn PRESET 90
+tap SAVE
+wait 300
+expect prog 123
+power
+wait 900
+expect prog 123
+# --- backup and restore
+backup out:b.fm1b
+tap HOME
+restore out:b.fm1b
+expect restore_rc 0
+# --- MIDI CC
+midi B0 4A 40
+wait 30
+midi B0 7B 00
+wait 30
+# --- wide abuse: every page, every knob, while it plays
+midi 90 30 7F
+midi 90 34 7F
+midi 90 37 7F
+tap SEQ
+tap PLAY
+turn SELECT -30
+turn SELECT 5
+spin K1 60
+spin K2 -60
+spin K3 60
+spin K4 -60
+turn SELECT 5
+spin K1 -60
+spin K2 60
+spin K3 -60
+spin K4 60
+turn SELECT 5
+spin K1 60
+spin K2 60
+spin K3 60
+spin K4 60
+turn SELECT 5
+spin K1 -60
+spin K2 -60
+wait 1000
+expect peak_db_max 0

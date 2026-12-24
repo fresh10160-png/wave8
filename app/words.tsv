@@ -1,0 +1,34 @@
+# WAVE-8's words for a screen reader (fm1-reader): the text on the screen <TAB> what to say. "#" a number.
+# url: https://fresh10160-png.github.io/wave8/words/
+WAVE-8	wave 8
+WT	wavetable
+UW	upper waves
+SW	sub oscillator mode
+KW	keys to waves
+KF	keys to filter
+KL	keys to loudness
+MW	modulation to waves
+MF	modulation to filter
+ML	modulation to loudness
+MO	modulation to oscillator pitch
+MS	modulation to sub pitch
+EO	envelope 3 to oscillator pitch
+ES	envelope 3 to sub pitch
+TW	touch to waves
+TF	touch to filter
+TL	touch to loudness
+TM	touch to modulation
+VF	velocity to filter
+VL	velocity to loudness
+BD	bender destination
+BI	bender interval
+DETU	sub detune
+KEYB	keyboard mode
+SEMIT #	voice # transposition
+ENV1 VCF	envelope 1 to filter
+ENV1 WAVES	envelope 1 to waves
+ENV2 LOUDN	envelope 2 to loudness
+ENV3 ATT	envelope 3 amount
+WAVES OSC	oscillator wave
+WAVES SUB	sub oscillator wave
+STEP REC	step recording
