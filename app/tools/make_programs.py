@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """SCAN-8's factory programs -> programs.h (only what differs from params.h's defaults is written here)
-F01..F20: settings searched for by machine until SCAN-8 measured like a recording of a real Wave 2.2 (docs/ACCURACY.md); the
+F01..F20: settings searched for by machine until SCAN-8 measured like a recording of a real PPG Wave (docs/ACCURACY.md); the
 settings and names are SCAN-8's own. F21..F52 use nothing the Wave 2.2 did not have but UW 2; F53..F62 add the effects."""
 import re
 from pathlib import Path
@@ -18,7 +18,7 @@ lfo = lambda n, rate, to, shape=0, delay=0: dict(MOD=n, LRATE=rate, LSHAPE=shape
 arp = lambda mode, div, octaves, gate: dict(ARPMODE=mode, ARPDIV=div, ARPOCT=octaves, ARPGATE=gate)
 def P(name, table, **k): return name, {"TABLE": T[table], "UPPER": 2, **k}   # UW 2: the sweep stays in its table
 PROGS = [
- # after recordings of a real Wave 2.2
+ # after recordings of a real PPG Wave
  P("SHORT CIRCUIT", "MELLOW SAW", D1=30, S1=8, R1=30, CUT=47, RES=4, WAVE=4, E1CUT=18, E1WAVE=62, D2=50, S2=28, R2=30, SUBMODE=3, KEYCUT=0),
  P("RING TRAVELLER", "MELLOW SAW", UPPER=0, A1=44, D1=36, S1=62, R1=62, CUT=58, WAVE=6, SUBWAVE=36, E1CUT=0, E1WAVE=50, A2=4, D2=58, S2=46, R2=40, KEYCUT=3, DETU=3),
  P("VOWEL PAD", "SYNC", A1=0, D1=18, S1=22, R1=22, CUT=50, RES=4, WAVE=57, SUBWAVE=37, E1CUT=0, E1WAVE=0, A2=12, D2=52, S2=63, R2=40, SUBMODE=1, KEYCUT=3, DETU=3),

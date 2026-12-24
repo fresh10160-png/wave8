@@ -17,7 +17,7 @@ U number before you switch off: changes that are not saved are gone.
 
 | Control | What it does |
 | --- | --- |
-| PRESETS | the sound: F01 to F64 factory, U01 to U80 yours. F01 to F20 are set after recordings of a real Wave 2.2; F01 to F52 use only what it had, and UW 2 |
+| PRESETS | the sound: F01 to F64 factory, U01 to U80 yours. F01 to F20 are set after recordings of a real PPG Wave; F01 to F52 use only what it had, and UW 2 |
 | ALGORITHM | the wavetable (WT) |
 | K1 to K4 | what the bottom of the screen says |
 | The same button again | the next page of that section. SELECT goes through all of them |
@@ -69,7 +69,7 @@ Above 52 it finishes even when you let go early.
 ![GLO, second page: TICKS, TOLERANCE and BASIS](img/hardware.png "GLO, second page")
 
 - TICKS: how coarsely the software moves the filter and the loudness. FINE is smooth, 40 MS, the default, is how often a real
-  Wave 2.2 moves (measured on a recording), and 9 MS lies between.
+  PPG Wave moves (measured on a recording), and 9 MS lies between.
 - TOLERANCE: how unlike the eight analog voices are.
 - BASIS: odd voices left, even voices right, from mono to full width.
 

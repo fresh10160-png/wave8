@@ -1,6 +1,6 @@
 # How close SCAN-8 is to a PPG Wave 2.2
 
-SCAN-8 rebuilds what is publicly documented, checks some of it against recordings of a real Wave 2.2, estimates the rest,
+SCAN-8 rebuilds what is publicly documented, checks some of it against recordings of a real PPG Wave, estimates the rest,
 and says which is which. [tests/engine_test.c](../tests/engine_test.c) checks the first table against theory.
 
 ## Rebuilt from documentation
@@ -20,7 +20,7 @@ and says which is which. [tests/engine_test.c](../tests/engine_test.c) checks th
 
 ## Checked against recordings
 
-91 public recordings of a real Wave 2.2's factory programs [12], one voice on each stereo channel, were measured. No
+91 public recordings of the Wave 2.2's factory programs on a real PPG Wave [12] (SynthMania's is a Wave 2.3 that switches to 2.2), one voice on each stereo channel, were measured. No
 recording and no part of one is in SCAN-8.
 
 | What | On the recordings | In SCAN-8 |
