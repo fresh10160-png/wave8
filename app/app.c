@@ -12,7 +12,8 @@
 #define NPROG (NFACTORY + NUSER)
 
 /* ------------------------------------------------------------- the data --- */
-#define SET_MAGIC 0x32533857u            /* "W8S2" */
+#define SET_MAGIC 0x33533857u            /* "W8S3" */
+#define SET_MAGIC2 0x32533857u           /* before 1.2: the same, but 9 ms ticks were the default */
 typedef struct {
     uint32_t magic;
     uint8_t prog, pattern;
@@ -124,7 +125,7 @@ static const char *help(uint32_t id, int32_t v)
     static const char *const DT[] = {"SUB IN UNISON", "SUB BEATS SLOWLY", "SUB BEATS", "SUB BEATS FASTER", "SUB BEATS MOST", "SUB A FIFTH UP", "SUB AN OCTAVE UP", "SUB TWO OCTAVES UP"};
     switch (id) {
     case P_TABLE: return TABLE_NAME[v];
-    case P_UPPER: return v ? "UPPER WAVES" : "THE TABLE'S OWN WAVES";
+    case P_UPPER: return v == 2 ? "STOPS AT THE TABLE'S END" : v ? "UPPER WAVES" : "PAST 63: UPPER WAVES";
     case P_SUBMODE: return SW[v & 3];
     case P_KEYB: return KEYB[v & 3];
     case P_KEYWAVE: return KW[v & 7];
@@ -321,8 +322,14 @@ static void settings_apply(void)
 
 static void settings_load(void)
 {
-    if (plat_store_load(OBJ_SETTINGS, &set, sizeof set) != (int)sizeof set || set.magic != SET_MAGIC || set.prog >= NPROG || set.pattern >= NPAT || set.octave < -3 || set.octave > 3 || set.channel > 16u || set.steps > 2u || set.tol > 63u || set.basis > 63u) {
-        settings_t d = {.magic = SET_MAGIC, .spk_auto = 1, .usb_full = 1, .clock_auto = 1, .steps = 1, .tol = 32, .basis = 40};
+    int n = plat_store_load(OBJ_SETTINGS, &set, sizeof set);
+    if (n == (int)sizeof set && set.magic == SET_MAGIC2) {
+        set.magic = SET_MAGIC;
+        if (set.steps == 1u)
+            set.steps = 2;
+    }
+    if (n != (int)sizeof set || set.magic != SET_MAGIC || set.prog >= NPROG || set.pattern >= NPAT || set.octave < -3 || set.octave > 3 || set.channel > 16u || set.steps > 2u || set.tol > 63u || set.basis > 63u) {
+        settings_t d = {.magic = SET_MAGIC, .spk_auto = 1, .usb_full = 1, .clock_auto = 1, .steps = 2, .tol = 32, .basis = 40};
         set = d;
     }
     {
@@ -623,7 +630,7 @@ static void knob_text(uint32_t k, const char **name, char *val, int32_t *pos)   
     case X_CLOCK: *name = "CLOCK"; str_cat(val, set.clock_auto ? "AUTO" : "OWN"); break;
     case X_CHAN: *name = "MIDI CH"; if (set.channel) str_num(val, set.channel); else str_cat(val, "ALL"); break;
     case X_TUNE: *name = "TUNE"; if (set.tune > 0) str_cat(val, "+"); str_num(val, set.tune); str_cat(val, "ct"); *pos = (set.tune + 50) * 10; break;
-    case X_STEPS: { static const char *const ST[] = {"FINE", "9 MS", "38 MS"}; *name = "TICKS"; str_cat(val, ST[set.steps % 3u]); break; }
+    case X_STEPS: { static const char *const ST[] = {"FINE", "9 MS", "40 MS"}; *name = "TICKS"; str_cat(val, ST[set.steps % 3u]); break; }
     case X_TOL: *name = "TOLERANCE"; str_num(val, set.tol); *pos = set.tol * 1000 / 63; break;
     case X_BASIS: *name = "BASIS"; str_num(val, set.basis); *pos = set.basis * 1000 / 63; break;
     case X_CURVE: *name = "KEY FORCE"; if (set.curve > 0) str_cat(val, "+"); str_num(val, set.curve); *pos = (set.curve + 5) * 100; break;
@@ -1060,6 +1067,17 @@ static void draw_waves(void)
     str_cat(t, " ");
     str_cat(t, up ? "UPPER WAVES" : TABLE_NAME[eng_p[P_TABLE]]);
     cv_text(10, 22, &FONT_S, t, ICE);
+    if (page()->k[0] == P_WAVE && eng_p[P_E1WAVE]) {      /* how far envelope 1 goes */
+        int32_t from = eng_p[P_WAVE], to = from + eng_p[P_E1WAVE] * 63 / 62, u = eng_p[P_UPPER], end = u == 2 && from < 60 ? 59 : 63;
+        t[0] = 0;
+        str_cat(t, "ENV1: ");
+        str_num(t, from);
+        str_cat(t, " TO ");
+        str_num(t, to > end ? end : to);
+        if (to > 63 && u != 2)
+            str_cat(t, u ? ", THEN TABLE" : ", THEN UPPER");
+        cv_text(10, 36, &FONT_XS, t, to > 59 && u != 2 ? RGB(255, 170, 60) : MID);
+    }
     t[0] = 0;
     str_num2(t, (uint32_t)at);
     cv_text(232 - text_w(&FONT_M, t), 6, &FONT_M, t, RGB(255, 255, 255));
@@ -1226,7 +1244,7 @@ static void draw_text_page(void)
 {
     char t[32];
     if (page()->k[0] == X_STEPS) {
-        static const char *const A[3] = {"SMOOTH ENVELOPES", "STEPS OF 9 MS, 8 BITS", "STEPS OF 38 MS, 8 BITS"};
+        static const char *const A[3] = {"SMOOTH ENVELOPES", "STEPS OF 9 MS, 8 BITS", "STEPS OF 40 MS, 8 BITS"};
         cv_text(10, 34, &FONT_XS, "TICKS", ICE);
         cv_text(80, 34, &FONT_XS, A[set.steps % 3u], TXT);
         cv_text(10, 62, &FONT_XS, "TOLERANCE", ICE);

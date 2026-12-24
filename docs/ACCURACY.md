@@ -1,7 +1,7 @@
 # How close SCAN-8 is to a PPG Wave 2.2
 
-No Wave 2.2 was measured for this. SCAN-8 rebuilds what is publicly documented, estimates what is not, and says which
-is which. [tests/engine_test.c](../tests/engine_test.c) checks the first table against theory.
+SCAN-8 rebuilds what is publicly documented, checks some of it against recordings of a real Wave 2.2, estimates the rest,
+and says which is which. [tests/engine_test.c](../tests/engine_test.c) checks the first table against theory.
 
 ## Rebuilt from documentation
 
@@ -9,6 +9,7 @@ is which. [tests/engine_test.c](../tests/engine_test.c) checks the first table a
 |---|---|---|
 | Oscillator clock | 183 824 Hz (25 MHz / 8 / 17), every step held, no smoothing. Alias tones land where an exact simulation of the counter puts them, within 0.6 dB | [1] |
 | Two oscillators, one converter | They take turns and are never added; the second lasts 9 parts of 17, the first 8 | [1] |
+| End of a table | Past 63 a sweep runs on into the upper waves, below 0 as well: a ring (UW 0) | [11] |
 | Pitch | A 20-bit counter, its top 7 bits the address. Steps of 0.175 Hz: an A at 55 Hz can sit 2.8 cents off | [2] |
 | Waves | 128 samples, 8 bits, half a wave stored and the other half mirrored, 64 to a table, the ones between key waves interpolated, 60..63 the same four in every table | [2] [3] [4] |
 | Envelopes | Straight lines from software. Straight on the wave, exponential at the filter (volts per octave) and at the amplifier (decibels) | [5] |
@@ -17,21 +18,37 @@ is which. [tests/engine_test.c](../tests/engine_test.c) checks the first table a
 | Codes and ranges | WT UW SW KW KF KL MW MF ML MO MS EO ES TW TF TL TM VF VL BD BI DETU KEYB 0..3 SEMIT 1..8, knobs 0..63 | [4] |
 | Voices | 8 / 4 / 2 / 1 notes, a transposition for each voice, odd voices left and even ones right | [4] [9] |
 
+## Checked against recordings
+
+91 public recordings of a real Wave 2.2's factory programs [12], one voice on each stereo channel, were measured. No
+recording and no part of one is in SCAN-8.
+
+| What | On the recordings | In SCAN-8 |
+|---|---|---|
+| Steps of the software | A moving pitch stays put for 40.1 ms, then jumps (program 72) | 39.9 ms since 1.2 (it was 9.4) |
+| Two oscillators apart | Most differences are whole multiples of 0.175 Hz | The same counter |
+| Detuning of the sub | Mostly about 12.5 cents, a few about 7 | DETU 3: 12.5, DETU 2: 7 since 1.2 (11 and 6) |
+| Release | A straight line in decibels, through more than 60 dB (programs 69, 70, 72) | The same |
+| Stereo | Left and right share nothing: alternate voices | BASIS at its end |
+| Tone of all programs together | median spectrum | From 800 Hz to 16 kHz mostly within 3 dB since 1.2 (it was up to 12 dB brighter). Different notes and patches, so only a rough guide |
+
+Which DETU number gives which of the two detunings is a guess.
+
 ## Estimated
 
-- **Control rate.** The one published measurement gives 38.4 ms for the refresh of the filter and amplifier voltages [1].
-  It does not say whether a new key waits for it. SCAN-8 serves a new key at once and then steps every 9.4 ms; GLO,
-  HARDWARE, TICKS chooses 38 ms or none instead.
+- **A new key.** Whether it waits for the next 40 ms step is not known. SCAN-8 serves it at once. A published measurement
+  of a Wave 2.3 gives 38.4 ms for the refresh of filter and amplifier [1]. GLO, HARDWARE, TICKS chooses 9 ms or none.
 - **Time of each knob step** between the shortest and the longest, the 60 dB span of the amplifier, 8 bits of control
   voltage, the drive into the filter, the amount of difference between voice cards (TOLERANCE), the LFO's range and depth,
-  the cents of DETU 1..4.
+  the cents of DETU 1 and 4.
 
 ## Different on purpose or by necessity
 
 - **The wavetables are not PPG's.** Tables 00..29 are computed after published descriptions of the originals [10], number for
   number, so a patch sheet gives the same kind of sweep, not the same waves. 30..37 are SCAN-8's own.
 - One sound at a time: no second group (KEYB 4..8, splits) and no eight-track sequencer. The FM-1 has 27 keys.
-- SCAN SMOOTH, GLIDE, DETUNE, ENSEMBLE, DELAY and SPACE were not there. F01..F32 do not use them.
+- UW 2 (a sweep stops at the end of its table), SCAN SMOOTH, GLIDE, DETUNE, ENSEMBLE, DELAY and SPACE were not there.
+  F01..F32 use UW 2 and none of the others.
 
 ## Sources
 
@@ -45,3 +62,5 @@ is which. [tests/engine_test.c](../tests/engine_test.c) checks the first table a
 8. PPG Wave, Wikipedia: https://en.wikipedia.org/wiki/PPG_Wave
 9. Behringer Wave review, Audiofanzine: https://en.audiofanzine.com/hybrid-synth/behringer/bbg-wave/editorial/reviews/testing-the-behringer-wave.html
 10. Microwave wavetable descriptions: https://medias.audiofanzine.com/files/mw-wavetables-476510.pdf
+11. Waldorf Edition, PPG Wave 2.V manual: https://www.scribd.com/document/368739948/Waldorf-Edition-Manual-EN-pdf
+12. SynthMania, PPG Wave 2.2 audio demos: https://www.synthmania.com/ppg_wave_2.html

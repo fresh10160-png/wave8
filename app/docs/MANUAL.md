@@ -12,7 +12,7 @@ Chrome or Edge, and leave the cable alone until it is done. The same page puts M
 
 | Control | What it does |
 | --- | --- |
-| PRESETS | the sound: F01 to F44 factory, U01 to U80 yours. F01 to F32 use only what the Wave 2.2 had |
+| PRESETS | the sound: F01 to F44 factory, U01 to U80 yours. F01 to F32 use only what the Wave 2.2 had, and UW 2 |
 | ALGORITHM | the wavetable (WT) |
 | K1 to K4 | what the bottom of the screen says |
 | The same button again | the next page of that section. SELECT goes through all of them |
@@ -22,6 +22,14 @@ Chrome or Edge, and leave the cable alone until it is done. The same page puts M
 
 Start with WAVES OSC and ENV1 WAVES. The first picks a place in the table, the second how far envelope 1 travels
 through it. That movement is the sound of this kind of synth.
+
+A table ends with four waves that every table shares: 60 triangle, 61 pulse, 62 square, 63 saw. What happens when WAVES
+OSC plus ENV1 WAVES reaches past them is up to UW on the EDIT page:
+
+- UW 0: the original's way. The sweep jumps through the four and runs on into the upper waves. An orange line on the PLAY
+  page says so.
+- UW 1: the upper waves in place of the table.
+- UW 2: the sweep stops at wave 59 and stays in its table (not in the original). The factory sounds use this.
 
 Tables 00 to 29 follow the originals number by number: the same kind of sweep, not the same waves. 30 to 37 are new.
 
@@ -54,8 +62,8 @@ Above 52 it finishes even when you let go early.
 
 ![GLO, second page: TICKS, TOLERANCE and BASIS](img/hardware.png "GLO, second page")
 
-- TICKS: how coarsely the software moves the filter and the loudness. FINE is smooth, 9 MS the default, 38 MS the refresh
-  time published for the original.
+- TICKS: how coarsely the software moves the filter and the loudness. FINE is smooth, 40 MS, the default, is how often a real
+  Wave 2.2 moves (measured on a recording), and 9 MS lies between.
 - TOLERANCE: how unlike the eight analog voices are.
 - BASIS: odd voices left, even voices right, from mono to full width.
 

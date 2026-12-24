@@ -11,7 +11,7 @@ A wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2 of 1982.
 - Eight voices of two 8-bit wavetable oscillators, clocked at 184 kHz as the original's are, taking turns at one converter.
 - Straight software envelopes that bend in the filter and the amplifier, and an SSM 2044 type ladder filter.
 - The original's codes and numbers on the screen (WT, SW, KW, KF, DETU, knobs from 0 to 63), each with a line on what it does.
-- 38 wavetables, 44 factory sounds (F01..F32 use only what the Wave 2.2 had) and room for 80 of yours.
+- 38 wavetables, 44 factory sounds (F01..F32 use only what the Wave 2.2 had, and UW 2) and room for 80 of yours.
 - An arpeggiator and eight 64-step patterns whose steps keep their own wave and cutoff.
 - While a phone or computer records over USB the FM-1's speaker rests. An outside MIDI clock leads by itself.
 
@@ -23,7 +23,8 @@ different.
 
 On a real FM-1: installed, left for another firmware, installed again, and played. Also in fm1-base's simulator, and in [fm1-emu](https://github.com/joakimeriksson/fm1-emu)'s emulation of the chip at 360 MHz
 with measured instruction times: eight voices with every effect take 54 % of the time there is for the sound, with no
-late blocks. No Wave 2.2 was at hand to compare with.
+late blocks. No Wave 2.2 was at hand; public recordings of one were
+measured instead (docs/ACCURACY.md).
 
 ## Build
 

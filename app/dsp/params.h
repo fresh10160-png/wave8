@@ -30,7 +30,7 @@ enum { F_NUM, F_TABLE, F_SLOT, F_ONOFF, F_SCAN, F_SUB, F_SEMI, F_DETU, F_KEYB, F
     X(MOD,      "MOD WHEEL",  0,  63,   0, 1, F_NUM) \
     /* the digital panel */ \
     X(TABLE,    "WT",         0,  37,   0, 1, F_TABLE) \
-    X(UPPER,    "UW",         0,   1,   0, 1, F_ONOFF) \
+    X(UPPER,    "UW",         0,   2,   0, 1, F_NUM) \
     X(SUBMODE,  "SW",         0,   3,   0, 1, F_SUB) \
     X(KEYWAVE,  "KW",         0,   7,   0, 1, F_NUM) \
     X(KEYCUT,   "KF",         0,   7,   2, 1, F_NUM) \

@@ -219,7 +219,7 @@ void eng_tempo(float bpm) { g.bpm = bpm; }
 void eng_tune(float cents) { g.tune = cents * 0.01f; }
 void eng_hardware(uint32_t steps, uint32_t tolerance, uint32_t basis)
 {
-    static const uint8_t BLOCKS[3] = {1, 13, 53};        /* 0.73, 9.4 and 38.5 ms */
+    static const uint8_t BLOCKS[3] = {1, 13, 55};        /* 0.73, 9.4 and 39.9 ms */
     g.tick = BLOCKS[steps > 2u ? 2u : steps];
     g.quant = steps != 0u;
     g.tol = (float)tolerance * (1.0f / 63.0f);
@@ -302,12 +302,22 @@ static inline float line(float e, uint8_t *st, uint32_t gate, float a, float d, 
     return e;
 }
 
+/* where a movement leads from a knob's place, in 16ths of a wave. UW 0, the original's way: on round the ring, past 63 into
+ * the upper waves and below 0 too. UW 2: it stops at the table's ends (59, before the classic four, if it starts there) */
+static inline int32_t place(int32_t from, float by)
+{
+    int32_t s = (int32_t)(((float)from + by + 1024.0f) * 16.0f) - 1024 * 16, end = from < 60 ? 59 * 16 : 63 * 16;
+    if (P(UPPER) != 2 || from > 63)
+        return s;
+    return s < 0 ? 0 : s > end ? end : s;
+}
+
 /* what the software does for a voice, a tick at a time: envelopes, pitch, wave, and the voltages for filter and VCA */
 static void voice_tick(voice_t *v, uint32_t n)
 {
     static const float KW[8] = {0, 0.25f, 0.5f, 0.75f, 1.0f, 1.33333f, 1.66667f, 2.0f};     /* waves a key: 4 spreads the table over the keyboard */
     static const float KF[8] = {0, 0.33333f, 0.66667f, 1.0f, 1.25f, 1.5f, 1.75f, 2.0f};     /* octaves an octave: 3 is even */
-    static const float DT[8] = {0, 0.03f, 0.06f, 0.11f, 0.18f, 7.0f, 12.0f, 24.0f};         /* semitones the sub is above */
+    static const float DT[8] = {0, 0.035f, 0.07f, 0.125f, 0.18f, 7.0f, 12.0f, 24.0f};      /* semitones the sub is above: 0.07 and 0.125 measured */
     static const float BI[4] = {2.0f, 4.0f, 7.0f, 12.0f};
     static const uint8_t BD[8] = {0, 1, 2, 4, 8, 3, 5, 6};                                   /* pitch 1, filter 2, waves 4, sub 8 */
     float lfo, mod, pitch, bp, e3p, w, c, k, cv, key, f, bas;
@@ -345,16 +355,13 @@ static void voice_tick(voice_t *v, uint32_t n)
 
     /* where in the ring of waves */
     key = v->pitch + (float)eng_p[P_SEMI1 + n] - 36.0f;
-    w = (float)(g.lock_w >= 0 ? g.lock_w : P(WAVE)) + (float)P(E1WAVE) * (63.0f / 62.0f) * v->e1 + key * KW[P(KEYWAVE) & 7]
+    x = g.lock_w >= 0 ? g.lock_w : P(WAVE);
+    w = (float)P(E1WAVE) * (63.0f / 62.0f) * v->e1 + key * KW[P(KEYWAVE) & 7]
         + (P(MODWAVE) ? lfo * mod * 32.0f : 0.0f) + (P(TOUCHW) ? v->prs * 32.0f : 0.0f) + (bd & 4 ? g.bend * 32.0f : 0.0f);
-    sa = (int32_t)((w + 1024.0f) * 16.0f) - 1024 * 16;
-    if (P(SUBMODE) == 1)
-        sb = P(SUBWAVE) * 16;
-    else if (P(SUBMODE) == 2)
-        sb = P(SUBWAVE) * 16 + (int32_t)((float)P(E3AMT) * v->e3 * 16.0f);
-    else
-        sb = sa + P(SUBWAVE) * 16;
-    if (P(UPPER)) {
+    f = P(SUBMODE) == 1 ? 0.0f : P(SUBMODE) == 2 ? (float)P(E3AMT) * v->e3 : w;
+    sa = place(x, w);
+    sb = place(P(SUBWAVE) + (P(SUBMODE) == 0 ? x : 0), f);
+    if (P(UPPER) == 1) {
         sa += 64 * 16;
         sb += 64 * 16;
     }
@@ -672,7 +679,7 @@ void eng_init(void)
     uint32_t i;
     g.bpm = 100.0f;
     g.lock_w = g.lock_c = -1;
-    eng_hardware(1, 32, 40);
+    eng_hardware(2, 32, 40);
     for (i = 0; i < NVOICE; i++) {
         vo[i].built_a = vo[i].built_b = -1;
         vo[i].pa = i * 1234567891u;          /* sixteen counters that never start together */
@@ -681,7 +688,7 @@ void eng_init(void)
     }
 }
 
-int32_t eng_slot(void) { return vo[g.newest].on ? vo[g.newest].slot : (P(UPPER) ? 64 : 0) + P(WAVE); }
+int32_t eng_slot(void) { return vo[g.newest].on ? vo[g.newest].slot : (P(UPPER) == 1 ? 64 : 0) + P(WAVE); }
 float eng_env(int which) { const voice_t *v = &vo[g.newest]; return !v->on ? 0.0f : which == 1 ? v->e1 : which == 2 ? v->e2 : v->e3; }
 uint32_t eng_voices(void)
 {
