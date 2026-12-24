@@ -1,10 +1,10 @@
-# WAVE-8
+# SCAN-8
 
-WAVE-8 is a wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2 of 1982. Eight voices of two 8-bit
+SCAN-8 is a wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2 of 1982. Eight voices of two 8-bit
 oscillators run on the original's 184 kHz clock and take turns at one converter. Its envelopes are straight lines that
 bend in the filter and the amplifier, and the screen speaks the original's codes and numbers.
 
-![WAVE-8 on the FM-1's screen: a wavetable drawn as a landscape, the wave that sounds in white](manual/img/home.png "WAVE-8 on the FM-1's screen")
+![SCAN-8 on the FM-1's screen: a wavetable drawn as a landscape, the wave that sounds in white](manual/img/home.png "SCAN-8 on the FM-1's screen")
 
 This is version {{VERSION}}. You install it at your own risk, and the installer can put M-VAVE's own firmware back.
 
@@ -17,5 +17,5 @@ This is version {{VERSION}}. You install it at your own risk, and the installer 
   [How close it is to a Wave 2.2](https://github.com/fresh10160-png/wave8/blob/main/docs/ACCURACY.md) lists what is rebuilt,
   estimated and different.
 
-The wavetables are WAVE-8's own; none of PPG's data is in it. PPG, Waldorf, M-VAVE and FM-1 are names of their owners.
-WAVE-8 is not affiliated with any of them.
+The wavetables are SCAN-8's own; none of PPG's data is in it. PPG, Waldorf, M-VAVE and FM-1 are names of their owners.
+SCAN-8 is not affiliated with any of them.

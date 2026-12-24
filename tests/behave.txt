@@ -1,4 +1,4 @@
-# app/build/host/wave-8_host tests/behave.txt OUT: what the instrument does, checked (exit 1 on a mismatch)
+# app/build/host/scan-8_host tests/behave.txt OUT: what the instrument does, checked (exit 1 on a mismatch)
 wait 900
 expect playing 0
 expect page 0

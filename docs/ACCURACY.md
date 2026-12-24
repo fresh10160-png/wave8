@@ -1,11 +1,11 @@
-# How close WAVE-8 is to a PPG Wave 2.2
+# How close SCAN-8 is to a PPG Wave 2.2
 
-No Wave 2.2 was measured for this. WAVE-8 rebuilds what is publicly documented, estimates what is not, and says which
+No Wave 2.2 was measured for this. SCAN-8 rebuilds what is publicly documented, estimates what is not, and says which
 is which. [tests/engine_test.c](../tests/engine_test.c) checks the first table against theory.
 
 ## Rebuilt from documentation
 
-| Part | In WAVE-8 | Source |
+| Part | In SCAN-8 | Source |
 |---|---|---|
 | Oscillator clock | 183 824 Hz (25 MHz / 8 / 17), every step held, no smoothing. Alias tones land where an exact simulation of the counter puts them, within 0.6 dB | [1] |
 | Two oscillators, one converter | They take turns and are never added; the second lasts 9 parts of 17, the first 8 | [1] |
@@ -20,7 +20,7 @@ is which. [tests/engine_test.c](../tests/engine_test.c) checks the first table a
 ## Estimated
 
 - **Control rate.** The one published measurement gives 38.4 ms for the refresh of the filter and amplifier voltages [1].
-  It does not say whether a new key waits for it. WAVE-8 serves a new key at once and then steps every 9.4 ms; GLO,
+  It does not say whether a new key waits for it. SCAN-8 serves a new key at once and then steps every 9.4 ms; GLO,
   HARDWARE, TICKS chooses 38 ms or none instead.
 - **Time of each knob step** between the shortest and the longest, the 60 dB span of the amplifier, 8 bits of control
   voltage, the drive into the filter, the amount of difference between voice cards (TOLERANCE), the LFO's range and depth,
@@ -29,7 +29,7 @@ is which. [tests/engine_test.c](../tests/engine_test.c) checks the first table a
 ## Different on purpose or by necessity
 
 - **The wavetables are not PPG's.** Tables 00..29 are computed after published descriptions of the originals [10], number for
-  number, so a patch sheet gives the same kind of sweep, not the same waves. 30..37 are WAVE-8's own.
+  number, so a patch sheet gives the same kind of sweep, not the same waves. 30..37 are SCAN-8's own.
 - One sound at a time: no second group (KEYB 4..8, splits) and no eight-track sequencer. The FM-1 has 27 keys.
 - SCAN SMOOTH, GLIDE, DETUNE, ENSEMBLE, DELAY and SPACE were not there. F01..F32 do not use them.
 

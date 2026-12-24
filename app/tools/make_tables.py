@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""WAVE-8's wavetables, computed from formulas (nothing is taken from any instrument's ROM) -> dsp/tables.h
+"""SCAN-8's wavetables, computed from formulas (nothing is taken from any instrument's ROM) -> dsp/tables.h
 
 The format is the 1982 one: a table is 64 waves of 128 samples of 8 bits. Only the first half of a wave is kept; the
 second half is its mirror image, upside down, so every wave is an odd function (a sum of sines) without DC. A table
@@ -8,7 +8,7 @@ holds key waves some slots apart (8, 4, 2 or 1: a table that changes fast needs 
 keys are their mix. Slots 60..63 are the same in every table: triangle, pulse, square, saw.
 
 Tables 00..29 follow the published descriptions of the 1982 tables, number for number: what kind of sweep each one is.
-The waves themselves are not theirs. Tables 30..37 are WAVE-8's own."""
+The waves themselves are not theirs. Tables 30..37 are SCAN-8's own."""
 import math, random, sys
 from pathlib import Path
 N, K = 64, 9                                    # half a wave; keys a table (slots 0, 8 .. 64)
@@ -114,7 +114,7 @@ def pwm(t):
     return [1.0 if i < n else 0.0 for i in range(N)]
 def upper(t): return add(seq([{1: 1}, {3: 1}, {5: 1, 1: .3}, {8: 1, 1: .3}, {12: .9, 3: .5}, {17: .8, 5: .5}, {24: .7, 8: .6}, {31: .6, 11: .6, 1: .4}, {40: .5, 20: .6, 10: .5, 1: .5}], t))
 
-# ---- 30..37: WAVE-8's own
+# ---- 30..37: SCAN-8's own
 def glass(t):
     sets = [{1: 1}, {1: 1, 4: .5}, {1: .9, 4: .6, 9: .4}, {1: .8, 5: .4, 9: .5, 14: .35}, {1: .7, 6: .3, 13: .5, 21: .35}, {1: .6, 7: .3, 17: .5, 29: .4}]
     return add(seq(sets, t))

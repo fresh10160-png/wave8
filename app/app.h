@@ -1,12 +1,12 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-/* WAVE-8: the app's half of the contract with fm1-base (include/plat.h). */
+/* SCAN-8: the app's half of the contract with fm1-base (include/plat.h). */
 #pragma once
 #include <stdint.h>
 #include "plat.h"
 
-#define APP_NAME "WAVE-8"
+#define APP_NAME "SCAN-8"
 #ifndef APP_VERSION
-#define APP_VERSION "1.1.1"
+#define APP_VERSION "1.1.2"
 #endif
 #define APP_SPLASH_RGB RGB(120, 205, 255)
 #define APP_BLOCK 128u                   /* frames per audio block: 2.9 ms */

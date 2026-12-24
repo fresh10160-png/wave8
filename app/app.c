@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-/* WAVE-8's screen and panel. Part of the unity build after the platform (gfx.c, announce.c are in scope); the sound is
+/* SCAN-8's screen and panel. Part of the unity build after the platform (gfx.c, announce.c are in scope); the sound is
  * dsp/engine.c, the clock and sequencer dsp/seq.c. */
 #include "fastmath.h"
 #include "dsp/engine.h"
@@ -1238,7 +1238,7 @@ static void draw_text_page(void)
         return;
     }
     if (page()->k[0] == X_TUNE) {
-        cv_text(10, 34, &FONT_M, "WAVE-8", RGB(255, 255, 255));
+        cv_text(10, 34, &FONT_M, "SCAN-8", RGB(255, 255, 255));
         cv_text(10, 64, &FONT_XS, "VERSION " APP_VERSION, MID);
         t[0] = 0;
         str_cat(t, "SOUND LOAD ");

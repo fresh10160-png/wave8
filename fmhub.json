@@ -1,5 +1,5 @@
 {
-  "displayname": "WAVE-8",
+  "displayname": "SCAN-8",
   "what": "One synth, after the PPG Wave 2.2: eight voices of two 8-bit wavetable oscillators on the original's 184 kHz clock, straight envelopes, an SSM 2044 type ladder filter, and its codes and 0-63 numbers on the screen. 38 tables, 44 sounds, arpeggiator, 64-step patterns with wave and cutoff per step.",
   "author": "Juso",
   "kinds": ["synth"],

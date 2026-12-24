@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: MPL-2.0
-# Build WAVE-8 with fm1-base (base/, a git submodule).
+# Build SCAN-8 with fm1-base (base/, a git submodule).
 #   ./build.sh [--release X.Y.Z] [--host | --web | --rfm1]
 #   JIELI_TOOLCHAIN  JieLi Linux toolchain (default: ~/.jieli/toolchain)
 #   AC79_SDK         JieLi AC79 SDK checkout (default: what base/tools/setup_toolchain.sh fetched)

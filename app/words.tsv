@@ -1,6 +1,6 @@
-# WAVE-8's words for a screen reader (fm1-reader): the text on the screen <TAB> what to say. "#" a number.
+# SCAN-8's words for a screen reader (fm1-reader): the text on the screen <TAB> what to say. "#" a number.
 # url: https://fresh10160-png.github.io/wave8/words/
-WAVE-8	wave 8
+SCAN-8	scan 8
 WT	wavetable
 UW	upper waves
 SW	sub oscillator mode

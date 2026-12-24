@@ -1,10 +1,10 @@
-# WAVE-8 manual
+# SCAN-8 manual
 
-WAVE-8 is a wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2.
+SCAN-8 is a wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2.
 
 ## Install
 
-Back up your own sounds from the firmware you have now: WAVE-8 can overwrite them when it saves. Connect the FM-1,
+Back up your own sounds from the firmware you have now: SCAN-8 can overwrite them when it saves. Connect the FM-1,
 switched on and at least half charged, by USB to a computer or an Android phone, open the [installer](../install/) in
 Chrome or Edge, and leave the cable alone until it is done. The same page puts M-VAVE's firmware back.
 

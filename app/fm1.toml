@@ -1,7 +1,7 @@
-name = "WAVE-8"
+name = "SCAN-8"
 id_prefix = "FM-1_56"
-usb_manufacturer = "WAVE-8"
-usb_product = "WAVE-8 FM-1"
+usb_manufacturer = "SCAN-8"
+usb_product = "SCAN-8 FM-1"
 usb_serial = true
 usb_audio_in_channels = 2
 o2 = ["dsp/engine.c", "dsp/seq.c"]
@@ -19,5 +19,5 @@ credits = "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita.
 author = "Juso"
 description = "One synth: eight voices of two wavetable oscillators each, after the PPG Wave 2.2: its clock, its 8-bit converter, its straight envelopes, its numbers and codes."
 tags = ["synth"]
-backup_ext = "wave8"
+backup_ext = "scan8"
 backup_holds = "your sounds, the patterns and the settings"

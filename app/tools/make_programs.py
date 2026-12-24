@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""WAVE-8's factory programs -> programs.h (only what differs from params.h's defaults is written here)
-F01..F32 use nothing the Wave 2.2 did not have; F33..F42 add the effects and WAVE-8's own tables."""
+"""SCAN-8's factory programs -> programs.h (only what differs from params.h's defaults is written here)
+F01..F32 use nothing the Wave 2.2 did not have; F33..F42 add the effects and SCAN-8's own tables."""
 import re
 from pathlib import Path
 import make_tables
@@ -54,7 +54,7 @@ PROGS = [
  P("SATELLITE", "ROBOT", WAVE=0, CUT=48, RES=16, E1CUT=0, **env2(0, 48, 40, 40), SUBMODE=3, **lfo(56, 38, "WAVE", 2), **arp(1, 4, 2, 90)),
  P("PULSE GRID", "PULSE WIDTH", WAVE=20, E1WAVE=30, CUT=34, RES=36, E1CUT=18, **env1(0, 30, 0, 24), **env2(0, 38, 0, 26), SUBWAVE=0, DETU=5, **arp(1, 1, 1, 70)),
  P("ICE STEPS", "HARMONICS", WAVE=0, KEYWAVE=4, E1WAVE=10, CUT=50, RES=8, E1CUT=0, **env1(0, 34, 0, 30), **env2(0, 42, 0, 36), SUBMODE=1, SUBWAVE=0, DETU=0, **arp(3, 1, 2, 50)),
- # not 1982: the effects, WAVE-8's own tables
+ # not 1982: the effects, SCAN-8's own tables
  P("COLD CATHEDRAL", "COLD", WAVE=4, E1WAVE=30, CUT=42, RES=12, E1CUT=8, **env1(44, 54, 24, 46), **env2(36, 46, 60, 44), SUBWAVE=6, DETU=3, CHORUS=28, DMIX=14, DTIME=5, RMIX=38, RSIZE=54),
  P("GLASS RAIN", "GLASS", WAVE=6, E1WAVE=34, CUT=50, E1CUT=0, **env1(0, 42, 0, 38), **env2(0, 48, 0, 44), SUBMODE=1, SUBWAVE=0, DETU=6, DMIX=28, DTIME=3, DFB=38, RMIX=32, RSIZE=50, RDARK=24),
  P("DEEP CHORD", "SAW SWEEP", WAVE=44, CUT=30, RES=20, E1CUT=18, **env1(0, 36, 0, 32), **env2(0, 44, 0, 38), KEYB=2, DETU=2, CHORUS=32, DMIX=30, DTIME=3, DFB=40, RMIX=26, RSIZE=46, **semi(0, 3, 7, 14)),

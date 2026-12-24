@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: MPL-2.0
-# WAVE-8's tests: the engine measured against theory, the whole app in fm1-base's simulator, and the update path against
+# SCAN-8's tests: the engine measured against theory, the whole app in fm1-base's simulator, and the update path against
 # the package (./build.sh first). Screenshots and logs in app/build/tests/.
 #   tests/run_tests.sh
 set -u
@@ -22,15 +22,15 @@ run() {
     fi
 }
 run engine sh -c "$CC -O2 -DPLAT_HOST -Ibase/include -Iapp/dsp -o $OUT/engine_test tests/engine_test.c app/dsp/engine.c -lm && $OUT/engine_test"
-if [ -f $B/wave-8.fwsc ]; then
-    run ota-entry sh -c "$CC -w -o $OUT/ota_test base/tests/ota_test.c && $OUT/ota_test $B/wave-8.fwsc"
-    run update-loader sh -c "head -c 100000 $B/wave-8.bin > $OUT/old_app.bin && \
+if [ -f $B/scan-8.fwsc ]; then
+    run ota-entry sh -c "$CC -w -o $OUT/ota_test base/tests/ota_test.c && $OUT/ota_test $B/scan-8.fwsc"
+    run update-loader sh -c "head -c 100000 $B/scan-8.bin > $OUT/old_app.bin && \
         $PY base/tools/fm1pkg_make.py $OUT/old_app.bin $B/loader/ota.bin $OUT/old.fwsc >/dev/null && \
-        $CC -w -o $OUT/ldr_test base/tests/ldr_test.c && $OUT/ldr_test $OUT/old.fwsc $B/wave-8.fwsc"
+        $CC -w -o $OUT/ldr_test base/tests/ldr_test.c && $OUT/ldr_test $OUT/old.fwsc $B/scan-8.fwsc"
 else
-    echo "  skip update path (no $B/wave-8.fwsc: ./build.sh)"
+    echo "  skip update path (no $B/scan-8.fwsc: ./build.sh)"
 fi
 run host-build sh build.sh --host
-run behave $B/host/wave-8_host tests/behave.txt "$OUT/behave"
-run look $B/host/wave-8_host tests/look.txt "$OUT/look"
+run behave $B/host/scan-8_host tests/behave.txt "$OUT/behave"
+run look $B/host/scan-8_host tests/look.txt "$OUT/look"
 exit $FAIL

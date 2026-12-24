@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# WAVE-8's release: built from source on GitHub by the shared FM-1 builder and signed with build provenance, so the FM-1
+# SCAN-8's release: built from source on GitHub by the shared FM-1 builder and signed with build provenance, so the FM-1
 # Firmware Hub shows it as built from source. From fm1-base's template (Charles Vestal, after Kerem Kilic).
 name: Build and attest firmware
 
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: wave8-release-${{ github.ref }}
+  group: scan8-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TITLE: WAVE-8
+          TITLE: SCAN-8
         run: |
           set -euo pipefail
           if [[ "$GITHUB_REF" != refs/tags/* ]]; then exit 0; fi
@@ -56,7 +56,7 @@ jobs:
       tests-block: true
       build: |
         set -euo pipefail
-        pkg=wave-8
+        pkg=scan-8
         # the builder checks out without submodules: fm1-base (base/) and its felucca-bsp (base/bsp/), at the
         # commits this one links
         git submodule update --init --recursive
@@ -93,7 +93,7 @@ jobs:
         cp app/build/firmware.json build/release-assets/
       test: |
         set -euo pipefail
-        pkg=wave-8
+        pkg=scan-8
         [ -f "app/build/$pkg.fwsc" ]
         sh tests/run_tests.sh
       packages: build/release-assets/*
