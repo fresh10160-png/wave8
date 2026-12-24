@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Prepare a draft without replacing a public release
+      - name: Prepare the release without replacing one that has its package
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -34,8 +34,10 @@ jobs:
           [[ "$version" =~ ^[0-9]{1,2}\.[0-9]{1,2}(\.[0-9]{1,2})?(-[A-Za-z0-9]+)?$ ]]
           flags=(--prerelease=false)
           if [[ "$version" == *-* ]]; then flags=(--prerelease --latest=false); fi
-          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
-            [[ "$draft" == true ]] || { echo 'Refusing to rebuild a public release'; exit 1; }
+          # (a release published on GitHub's page has no package yet: the build adds it. One that has its package stays)
+          if have=$(gh release view "$GITHUB_REF_NAME" --json isDraft,assets \
+              --jq '(.isDraft | tostring) + " " + ([.assets[].name | select(endswith(".fwsc"))] | length | tostring)'); then
+            [[ "$have" == "true "* || "$have" == "false 0" ]] || { echo 'Refusing to rebuild a public release'; exit 1; }
           else
             gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
               --title "$TITLE $version" --generate-notes "${flags[@]}"
