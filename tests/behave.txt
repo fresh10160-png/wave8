@@ -143,7 +143,7 @@ wait 6000
 tap ENV
 turn K2 1
 wait 30
-expect decay1 >51
+expect decay1 32
 tap HOME
 # --- SEL held: the eight SEMITs move together
 tap SEL
@@ -156,12 +156,13 @@ release SEL
 wait 30
 expect semi1 -3
 expect semi8 -3
-# --- a sound kept under a name, there after a power-off
+# --- a sound kept under a name, there after a power-off (which always starts on F01)
 tap HOME
+expect prog 0
 turn PRESET 60
 wait 60
-expect prog 61
-turn PRESET -60
+expect prog 60
+turn PRESET -59
 turn K1 9 20
 wait 30
 expect wavesosc >0
@@ -171,10 +172,14 @@ wait 50
 shot savepage.png
 tap SAVE
 wait 300
-expect prog 46
+expect prog 66
 power
 wait 900
-expect prog 46
+expect prog 0
+turn PRESET 66
+wait 60
+expect prog 66
+expect wavesosc >0
 shot saved.png
 # --- and one in the second bank
 tap HOME
@@ -182,10 +187,13 @@ tap SAVE
 turn PRESET 90
 tap SAVE
 wait 300
-expect prog 123
+expect prog 143
 power
 wait 900
-expect prog 123
+expect prog 0
+turn PRESET 143
+wait 60
+expect prog 143
 # --- backup and restore
 backup out:b.fm1b
 tap HOME

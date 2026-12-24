@@ -1,4 +1,8 @@
-wait 900
+shot splash.png
+wait 500
+shot intro.png
+wait 2200
+expect prog 0
 shot home.png
 key 2 down 100
 key 6 down 100

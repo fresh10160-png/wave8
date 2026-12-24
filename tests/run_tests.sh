@@ -22,6 +22,9 @@ run() {
     fi
 }
 run engine sh -c "$CC -O2 -DPLAT_HOST -Ibase/include -Iapp/dsp -o $OUT/engine_test tests/engine_test.c app/dsp/engine.c -lm && $OUT/engine_test"
+# the update loader's screen: felucca-bsp's own test of what it says and when, on SCAN-8's file
+run update-screen sh -c "sed 's#../loader/ldr_screen.c#../../../app/loader/ldr_screen.c#' base/bsp/tests/ldr_screen_test.c > $OUT/ldr_screen_test.c && \
+    $CC -Wall -Wno-unused-function -fsanitize=address,undefined -Ibase/bsp/loader -o $OUT/ldr_screen_test $OUT/ldr_screen_test.c && $OUT/ldr_screen_test"
 if [ -f $B/scan-8.fwsc ]; then
     run ota-entry sh -c "$CC -w -o $OUT/ota_test base/tests/ota_test.c && $OUT/ota_test $B/scan-8.fwsc"
     run update-loader sh -c "head -c 100000 $B/scan-8.bin > $OUT/old_app.bin && \

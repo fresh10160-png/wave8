@@ -32,6 +32,13 @@ recording and no part of one is in SCAN-8.
 | Stereo | Left and right share nothing: alternate voices | BASIS at its end |
 | Tone of all programs together | median spectrum | From 800 Hz to 16 kHz mostly within 3 dB since 1.2 (it was up to 12 dB brighter). Different notes and patches, so only a rough guide |
 
+**F01..F20.** For twenty of the recordings a program searched SCAN-8's knobs for the setting whose notes measure most like
+the recorded ones: 12 harmonics and 10 bands above them at up to 12 moments, and the loudness curve. The best is 0.4 dB off
+on average (F01, after program 43), most are 1.5 to 4, the worst are about 5 (F09, F19); differences under 1.5 dB count as
+none. Some settings were then rounded by hand. The knobs were searched for, not read from PPG's program data, and the
+waves are still SCAN-8's own: what remains different is mostly them. Program 17's sweep looks like the ring above: it
+collapses to a few harmonics about half a second in and builds up again. F02 does so where its second oscillator passes 63.
+
 Which DETU number gives which of the two detunings is a guess.
 
 ## Estimated
@@ -48,7 +55,7 @@ Which DETU number gives which of the two detunings is a guess.
   number, so a patch sheet gives the same kind of sweep, not the same waves. 30..37 are SCAN-8's own.
 - One sound at a time: no second group (KEYB 4..8, splits) and no eight-track sequencer. The FM-1 has 27 keys.
 - UW 2 (a sweep stops at the end of its table), SCAN SMOOTH, GLIDE, DETUNE, ENSEMBLE, DELAY and SPACE were not there.
-  F01..F32 use UW 2 and none of the others.
+  F01..F52 use UW 2 (F02 does not) and none of the others.
 
 ## Sources
 

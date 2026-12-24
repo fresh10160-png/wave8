@@ -157,6 +157,13 @@ if __name__ == "__main__":
     for n, ks, _ in data: o.append("  /* " + n + " */\n" + "\n".join("  {" + ",".join(map(str, w)) + "}," for w in ks))
     o += ["};", "static const int8_t TB_STD[4][64] = {"] + ["  {" + ",".join(map(str, w)) + "}," for w in std] + ["};"]
     Path(__file__).resolve().parents[1].joinpath("dsp/tables.h").write_text("\n".join(o) + "\n")
+    # the update loader's picture (loader/ldr_screen.c): 17 waves of one table
+    n, ks, sh = data[1]
+    def at_slot(s):
+        k, f = s >> sh, (s & ((1 << sh) - 1)) / (1 << sh)
+        return [round(x + (y - x) * f) for x, y in zip(ks[min(k, len(ks) - 1)], ks[min(k + 1, len(ks) - 1)])]
+    Path(__file__).resolve().parents[1].joinpath("loader/ldr_wave.h").write_text("/* made by tools/make_tables.py: do not edit */\n"
+        "static const int8_t LDR_WAVE[17][64] = {\n" + "".join("  {" + ",".join(map(str, at_slot(min(59, i * 59 // 16)))) + "},\n" for i in range(17)) + "};\n")
     if len(sys.argv) > 1:
         from PIL import Image, ImageDraw
         W, H = 250, 150; im = Image.new("RGB", (W * 8, H * 5), (8, 16, 52)); d = ImageDraw.Draw(im)

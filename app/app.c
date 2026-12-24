@@ -389,6 +389,7 @@ void app_init(void)
     settings_load();
     eng_init();
     pat_load();
+    set.prog = 0;                        /* always starts on F01 */
     prog_load(set.prog);
     settings_apply();
 }
@@ -1083,6 +1084,59 @@ static void draw_waves(void)
     cv_text(232 - text_w(&FONT_M, t), 6, &FONT_M, t, RGB(255, 255, 255));
 }
 
+/* the start: a table (01, the update screen's) rises out of flat lines, wave after wave, a white one runs over it, and it stands
+ * where the PLAY page has its own. The synth plays from the first moment; any button or knob, or a key, ends it. */
+#define INTRO_MS 2100
+static uint32_t intro_t0;
+static uint8_t intro_on;
+static uint16_t blend(uint32_t c, int32_t f)     /* the ground .. c, f of 256 */
+{
+    int32_t r = (int32_t)(c >> 16 & 255u), g = (int32_t)(c >> 8 & 255u), b = (int32_t)(c & 255u);
+    f = f < 0 ? 0 : f > 256 ? 256 : f;
+    return RGB((uint32_t)(5 + ((r - 5) * f >> 8)), (uint32_t)(12 + ((g - 12) * f >> 8)), (uint32_t)(44 + ((b - 44) * f >> 8)));
+}
+static void draw_intro(int32_t ms)
+{
+    int8_t w[64];
+    int32_t band, i, j, scan = (ms - 700) * 16 / 1000;      /* the white wave: front to back in a second */
+    for (band = 0; band < 5; band++) {
+        cv_begin(240, 48, BG);
+        cv_oy = -band * 48;
+        for (i = 15; i >= 0; i--) {
+            int32_t x0 = 14 + i * 5, y0 = 156 - i * 5, px, py, up = (ms - i * 45) * 256 / 420, lit;
+            uint16_t c;
+            if (y0 + 24 < band * 48 || y0 - 24 >= band * 48 + 48)
+                continue;
+            up = up < 0 ? 0 : up > 256 ? 256 : up;
+            up = up * (512 - up) >> 8;                       /* fast, then slower */
+            lit = scan == i && ms >= 700;
+            c = lit ? RGB(255, 255, 255) : up ? shade(15 - i, 16) : LINE;
+            eng_wave(1u, (i * 4 + (i == 15 ? 3 : 0)) * 16, w);
+            px = x0;
+            py = y0;
+            for (j = 1; j < 128; j += 2) {
+                int32_t v = j < 64 ? w[j] : -w[127 - j], x = x0 + j * 137 / 128, y = y0 - v * 15 * up / (128 * 256);
+                cv_line(px, py, x, y, c);
+                if (lit)
+                    cv_line(px, py + 1, x, y + 1, ICE);
+                px = x;
+                py = y;
+            }
+        }
+        text_mid(0, 22, 240, &FONT_L, "SCAN-8", blend(0xFFFFFFu, (ms - 100) * 256 / 500));
+        text_mid(0, 186, 240, &FONT_XS, "WAVETABLE SYNTHESIZER", blend(0x688CD6u, (ms - 600) * 256 / 500));
+        cv_oy = 0;
+        cv_blit(0, (uint32_t)band * 48u);
+        if (intro_on)                    /* (the boot screen comes before there is a panel to read) */
+            input();
+    }
+}
+void app_splash(void)                    /* at power-on, before the sound is up */
+{
+    lcd_fill(0, 0, 240, 240, BG);
+    draw_intro(0);
+}
+
 static void thick(int32_t x0, int32_t y0, int32_t x1, int32_t y1)
 {
     cv_line(x0, y0, x1, y1, ICE);
@@ -1368,8 +1422,9 @@ void app_ui_init(void)
     for (k = 0; k < NKEYS; k++)
         ui.live_step[k] = -1;
     touch_on(1);
-    lcd_fill(0, 0, 240, 240, BG);
-    touch_ui(7);
+    intro_on = 1;
+    intro_t0 = plat_ms();
+    ui.redraw = 0;
 }
 
 void app_frame(void)
@@ -1378,6 +1433,15 @@ void app_frame(void)
     uint32_t now = plat_ms(), s;
     input();
     speak();
+    if (intro_on) {
+        int32_t ms = (int32_t)(now - intro_t0);
+        if (ms < INTRO_MS && !ui.redraw && !ui.keys && !ui.btn && !ui.msg_until) {
+            draw_intro(ms);
+            return;
+        }
+        intro_on = 0;
+        touch_ui(7);
+    }
     if (ui.msg_until && now >= ui.msg_until) {
         ui.msg_until = 0;
         touch_ui(1);

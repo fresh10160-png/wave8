@@ -6,9 +6,9 @@
 
 #define APP_NAME "SCAN-8"
 #ifndef APP_VERSION
-#define APP_VERSION "1.1.2"
+#define APP_VERSION "1.3.0"
 #endif
-#define APP_SPLASH_RGB RGB(120, 205, 255)
+#define APP_SPLASH                       /* the boot screen is the first picture of the intro (app.c draw_intro) */
 #define APP_BLOCK 128u                   /* frames per audio block: 2.9 ms */
 #define APP_TOUCH                        /* velocity and pressure from the keys */
 #define APP_USB_CAPTURE                  /* the computer or phone gets its own frames: the speaker can be silent */
@@ -28,6 +28,7 @@ void app_backup_restored(void);
 
 const int32_t *app_usb_capture(const int32_t *lr, uint32_t n);
 
+void app_splash(void);
 void app_init(void);
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12);
 void app_panic(void);
