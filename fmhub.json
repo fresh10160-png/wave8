@@ -8,5 +8,6 @@
   "cheat": "https://fresh10160-png.github.io/wave8/manual/",
   "image": "docs/img/home.png",
   "color": "#7FD0FF",
-  "sounds": "own: wavetables computed from formulas by app/tools/make_tables.py; no samples, no ROM data"
+  "sounds": "own: wavetables computed from formulas by app/tools/make_tables.py; no samples, no ROM data",
+  "verify": "hub-7a03d6d2"
 }
