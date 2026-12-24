@@ -87,7 +87,7 @@ jobs:
           cp "app/build/$pkg.fwsc" build/release-assets/
           cp "app/build/$pkg.bin" "build/release-assets/$pkg-app.bin"
           ./build.sh --rfm1
-          cp app/build/rfm1/"$pkg"-dev+*.rfm1 "build/release-assets/$pkg.rfm1"
+          cp app/build/rfm1/"${pkg/-/_}"-dev+*.rfm1 "build/release-assets/$pkg.rfm1"   # (a dev build's takes no dash)
         fi
         # the firmware described for hubs (base/docs/FIRMWARE-JSON.md), from the build with Bluetooth
         cp app/build/firmware.json build/release-assets/
