@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAN-8: SCAN-8 manual</title>
+<meta name="description" content="SCAN-8 manual for SCAN-8, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<main id="content" tabindex="-1">
+<a class="home" href="../">SCAN-8</a>
+<h1>SCAN-8 manual</h1>
+<p>SCAN-8 is a wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2.</p>
+<h2 id="install">Install</h2>
+<p>Back up your own sounds from the firmware you have now: SCAN-8 can overwrite them when it saves. Connect the FM-1, switched on and at least half charged, by USB to a computer or an Android phone, open the <a href="../install/">installer</a> in Chrome or Edge, and leave the cable alone until it is done. The same page puts M-VAVE's firmware back.</p>
+<div class="figs"><figure class="shot"><img src="img/update.png" alt="The update screen: the wavetable fills as SCAN-8 is written" loading="lazy"><figcaption>While SCAN-8 is being installed</figcaption></figure></div>
+<p>SCAN-8 always starts on F01. You can play during the opening picture; a key, a button or a knob ends it. Save a sound under a U number before you switch off: changes that are not saved are gone.</p>
+<h2 id="playing">Playing</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Playing (Control, What it does)"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td>PRESETS</td><td>the sound: F01 to F64 factory, U01 to U80 yours. F01 to F20 are set after recordings of a real Wave 2.2; F01 to F52 use only what it had, and UW 2</td></tr><tr><td>ALGORITHM</td><td>the wavetable (WT)</td></tr><tr><td>K1 to K4</td><td>what the bottom of the screen says</td></tr><tr><td>The same button again</td><td>the next page of that section. SELECT goes through all of them</td></tr><tr><td>OCT- with OCT+</td><td>all notes off</td></tr></tbody></table></div>
+<div class="figs"><figure class="shot"><img src="img/home.png" alt="HOME: the wavetable as a landscape, the wave that sounds in white" loading="lazy"><figcaption>HOME</figcaption></figure></div>
+<p>Start with WAVES OSC and ENV1 WAVES. The first picks a place in the table, the second how far envelope 1 travels through it. That movement is the sound of this kind of synth.</p>
+<p>A table ends with four waves that every table shares: 60 triangle, 61 pulse, 62 square, 63 saw. What happens when WAVES OSC plus ENV1 WAVES reaches past them is up to UW on the EDIT page:</p>
+<ul><li>UW 0: the original's way. The sweep jumps through the four and runs on into the upper waves. An orange line on the PLAY page says so.</li><li>UW 1: the upper waves in place of the table.</li><li>UW 2: the sweep stops at wave 59 and stays in its table (not in the original). The factory sounds use this, but F02, whose second oscillator goes round as the original's does.</li></ul>
+<p>Tables 00 to 29 follow the originals number by number: the same kind of sweep, not the same waves. 30 to 37 are new.</p>
+<h2 id="the-original-s-numbers-and-codes">The original's numbers and codes</h2>
+<p>Knobs read from 0 to 63 and switches carry the Wave 2.2's own names, so settings from its manual or a patch sheet can be typed in. The screen says what each code does.</p>
+<div class="figs"><figure class="shot"><img src="img/codes.png" alt="EDIT, second page: WT, UW, SW and DETU, each with what it does" loading="lazy"><figcaption>EDIT, second page</figcaption></figure></div>
+<div class="table" tabindex="0" role="region" aria-label="Table: The original&#x27;s numbers and codes (Button, What is there)"><table><thead><tr><th>Button</th><th>What is there</th></tr></thead><tbody><tr><td>HOME</td><td>wave, envelope to wave, cutoff, emphasis; then the filter</td></tr><tr><td>EDIT</td><td>waves; WT UW SW DETU; keys to wave, filter and loudness (KW KF KL); the bender (BD BI)</td></tr><tr><td>ENV</td><td>ENV 1 filter and waves, ENV 2 loudness, ENV 3 pitch (EO ES) or sub waves (SW 2)</td></tr><tr><td>LFO</td><td>MOD WHEEL is the depth; MW MF ML MO MS choose where it goes</td></tr><tr><td>SEL</td><td>KEYB 0 to 3: 8, 4, 2 or 1 notes. Then touch, velocity and SEMIT 1 to 8</td></tr><tr><td>FX</td><td>ensemble, delay, space: not in the original</td></tr><tr><td>ARP</td><td>direction, rate, octaves, gate, latch</td></tr></tbody></table></div>
+<div class="figs"><figure class="shot"><img src="img/env.png" alt="ENV 1: straight lines with the times they take" loading="lazy"><figcaption>ENV 1</figcaption></figure></div>
+<p>SEMIT transposes each voice by itself. With KEYB 2 and 0, 3, 7, 10 one key plays a minor seventh: that is WAREHOUSE STAB. Hold SEL and turn any of them to move all eight.</p>
+<p>Envelope 2 works in decibels, as the original's amplifier did. A slow attack stays quiet for long and then rises fast. Above 52 it finishes even when you let go early.</p>
+<h2 id="hardware-settings">Hardware settings</h2>
+<div class="figs"><figure class="shot"><img src="img/hardware.png" alt="GLO, second page: TICKS, TOLERANCE and BASIS" loading="lazy"><figcaption>GLO, second page</figcaption></figure></div>
+<ul><li>TICKS: how coarsely the software moves the filter and the loudness. FINE is smooth, 40 MS, the default, is how often a real Wave 2.2 moves (measured on a recording), and 9 MS lies between.</li><li>TOLERANCE: how unlike the eight analog voices are.</li><li>BASIS: odd voices left, even voices right, from mono to full width.</li></ul>
+<h2 id="saving">Saving</h2>
+<p>A star beside the number means the sound was changed. Press SAVE, choose a slot with K1, write a name with K2 and K3, and press SAVE again. On the SEQ and GLO pages SAVE keeps patterns and settings. The <a href="../backup/">backup page</a> copies everything to a file.</p>
+<h2 id="sequencer">Sequencer</h2>
+<p>Eight patterns of up to 64 steps. A step can keep its own wave and cutoff.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Sequencer (How, What to do)"><table><thead><tr><th>How</th><th>What to do</th></tr></thead><tbody><tr><td>Step by step</td><td>while stopped: REC, then play notes or chords. SEL is a rest. REC ends it</td></tr><tr><td>Live</td><td>PLAY, then REC and play. Turns of WAVES OSC and CUTOFF are recorded too</td></tr><tr><td>By hand</td><td>on the SEQ page the 16 white keys switch the 16 steps. Hold one and turn K1 to K4: note, gate, wave, cutoff</td></tr><tr><td>Bars</td><td>OCT- and OCT+, or the first four black keys</td></tr><tr><td>Clear</td><td>SEL twice on the SEQ page</td></tr></tbody></table></div>
+<div class="figs"><figure class="shot"><img src="img/steprec.png" alt="Recording step by step" loading="lazy"><figcaption>Recording step by step</figcaption></figure></div>
+<h2 id="with-a-phone-and-other-gear">With a phone and other gear</h2>
+<ul><li>SPEAKER AUTO (GLO): while a phone or computer takes the sound over USB, the FM-1's speaker and headphone output rest. Choose ON when the FM-1 also feeds another device through its headphone output.</li><li>USB LEVEL FULL: the recording is always at full level, MASTER only sets the speaker.</li><li>CLOCK AUTO: a MIDI clock at MIDI IN or over USB leads the sequencer, the arpeggiator and the delay. Start and Stop run the pattern.</li><li>MIDI controllers: 1 modulation, 70 wave, 71 emphasis, 72 release, 73 attack, 74 cutoff, 91 space, 93 ensemble, 94 delay.</li></ul>
+</main>
+</div>
+</body>
+</html>
