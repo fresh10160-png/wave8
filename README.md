@@ -21,7 +21,7 @@ different.
 
 ## Tested
 
-In fm1-base's simulator, and in [fm1-emu](https://github.com/joakimeriksson/fm1-emu)'s emulation of the chip at 360 MHz
+On a real FM-1: installed, left for another firmware, installed again, and played. Also in fm1-base's simulator, and in [fm1-emu](https://github.com/joakimeriksson/fm1-emu)'s emulation of the chip at 360 MHz
 with measured instruction times: eight voices with every effect take 54 % of the time there is for the sound, with no
 late blocks. No Wave 2.2 was at hand to compare with.
 
