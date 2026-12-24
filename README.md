@@ -22,10 +22,10 @@ different.
 
 ## Tested
 
-On a real FM-1: installed, left for another firmware, installed again, and played. Also in fm1-base's simulator, and in [fm1-emu](https://github.com/joakimeriksson/fm1-emu)'s emulation of the chip at 360 MHz
-with measured instruction times: eight voices with every effect take 54 % of the time there is for the sound, with no
-late blocks. No Wave 2.2 was at hand; public recordings of one were
-measured instead (docs/ACCURACY.md).
+Version 1.1 on a real FM-1: installed, left for another firmware, installed again, and played. Version 1.3 so far in fm1-base's
+simulator and in [fm1-emu](https://github.com/joakimeriksson/fm1-emu)'s emulation of the chip at 360 MHz with measured
+instruction times. In 1.1 eight voices with every effect took 54 % of the time there is for the sound; 1.3 ran without late
+blocks. No Wave 2.2 was at hand; public recordings of one were measured instead (docs/ACCURACY.md).
 
 ## Build
 
