@@ -24,7 +24,10 @@ static struct {
     struct { uint8_t note; uint32_t end; } on[16];
     volatile int32_t skip[4];
     /* the arpeggiator */
-    uint8_t held[16], held_v[16], nheld, down[16], ndown, arp_note, arp_vel, sustain;
+    uint8_t held[16], held_v[16], nheld, down[16], ndown, arp_note, arp_vel;
+    /* the pedal (CC 64): keys let go while it is down sound on until it comes up */
+    uint8_t pedal;
+    uint32_t ped[4];                         /* those keys, a bit each */
     uint32_t arp_t, arp_end, arp_n, rnd;
 } q = {.inc = 0.1f, .clock_auto = 1, .skip = {-1, -1, -1, -1}, .rnd = 1};
 
@@ -72,28 +75,49 @@ static void arp_drop(void)
     q.arp_note = 0;
 }
 
-static void in_off(uint32_t note)
+static void unhold(const uint32_t set[4])    /* out of the arpeggio's chord */
 {
     uint32_t i, k;
+    for (i = k = 0; i < q.nheld; i++)
+        if (!(set[q.held[i] >> 5] >> (q.held[i] & 31u) & 1u)) {
+            q.held[k] = q.held[i];
+            q.held_v[k++] = q.held_v[i];
+        }
+    q.nheld = (uint8_t)k;
+}
+
+static void let_go(const uint32_t set[4])
+{
+    if (!eng_p[P_ARPLATCH] || !eng_p[P_ARPMODE])
+        unhold(set);
+    eng_notes_off(set);
+}
+
+static void in_off(uint32_t note)
+{
+    uint32_t i, k, set[4] = {0, 0, 0, 0};
     for (i = k = 0; i < q.ndown; i++)
         if (q.down[i] != note)
             q.down[k++] = q.down[i];
     q.ndown = (uint8_t)k;
-    if (!eng_p[P_ARPLATCH] || !eng_p[P_ARPMODE]) {
-        for (i = k = 0; i < q.nheld; i++)
-            if (q.held[i] != note) {
-                q.held[k] = q.held[i];
-                q.held_v[k++] = q.held_v[i];
-            }
-        q.nheld = (uint8_t)k;
-    }
-    eng_note_off((int32_t)note);
+    set[note >> 5] = 1u << (note & 31u);
+    if (q.pedal)
+        q.ped[note >> 5] |= set[note >> 5];
+    else
+        let_go(set);
 }
 
 static void in_on(uint32_t note, uint32_t vel)
 {
+    uint32_t set[4] = {0, 0, 0, 0};
+    set[note >> 5] = 1u << (note & 31u);
+    if (q.ped[note >> 5] & set[note >> 5]) { /* struck again under the pedal: the first stroke goes, no pile of voices */
+        q.ped[note >> 5] &= ~set[note >> 5];
+        unhold(set);
+        eng_notes_off(set);
+    }
     if (eng_p[P_ARPMODE]) {
-        if (!q.ndown)                        /* the first key down: a new chord (latched or not) */
+        if (!q.ndown && !q.pedal)            /* the first key down: a new chord (latched or not); the pedal adds to it */
             q.nheld = 0;
         if (!q.nheld && !q.playing)
             q.arp_t = q.tick;                /* and at once, unless the sequencer keeps time */
@@ -105,6 +129,17 @@ static void in_on(uint32_t note, uint32_t vel)
         eng_note_on((int32_t)note, vel);
     if (q.ndown < 16u)
         q.down[q.ndown++] = (uint8_t)note;
+}
+
+static void ped_clear(void) { q.ped[0] = q.ped[1] = q.ped[2] = q.ped[3] = 0; }
+
+static void pedal(int down)
+{
+    if (q.pedal && !down) {
+        let_go(q.ped);
+        ped_clear();
+    }
+    q.pedal = (uint8_t)down;
 }
 
 static void seq_release(void)
@@ -183,6 +218,7 @@ void seq_midi(uint32_t pkt)
     case 0xB0u:
         switch (d1) {
         case 1: eng_wheel(d2); break;
+        case 64: pedal(d2 >= 64u); break;
         case 70: eng_p[P_WAVE] = (int8_t)(d2 >> 1); break;
         case 71: eng_p[P_RES] = (int8_t)(d2 >> 1 & 60); break;
         case 72: eng_p[P_R2] = (int8_t)(d2 >> 1 & 62); break;
@@ -192,7 +228,8 @@ void seq_midi(uint32_t pkt)
         case 93: eng_p[P_CHORUS] = (int8_t)(d2 >> 1); break;
         case 94: eng_p[P_DMIX] = (int8_t)(d2 >> 1); break;
         case 120: eng_panic(); break;
-        case 123: q.nheld = q.ndown = 0; eng_all_off(); break;
+        case 121: pedal(0); break;           /* all controllers back: a host that stops with the pedal down */
+        case 123: q.nheld = q.ndown = 0; ped_clear(); eng_all_off(); break;
         default: break;
         }
         break;
@@ -295,8 +332,8 @@ void seq_run(void)
         case SQ_ON: in_on(a, b); break;
         case SQ_OFF: in_off(a); break;
         case SQ_PRESS: eng_pressure((int32_t)a, b); break;
-        case SQ_ALLOFF: q.nheld = q.ndown = 0; arp_drop(); seq_release(); eng_all_off(); break;
-        case SQ_PANIC: q.nheld = q.ndown = 0; q.arp_note = 0; seq_release(); eng_panic(); break;
+        case SQ_ALLOFF: q.nheld = q.ndown = 0; ped_clear(); arp_drop(); seq_release(); eng_all_off(); break;
+        case SQ_PANIC: q.nheld = q.ndown = q.pedal = 0; ped_clear(); q.arp_note = 0; seq_release(); eng_panic(); break;
         case SQ_PLAY: start(1); break;
         default: stop(); break;
         }

@@ -100,4 +100,4 @@ Eight patterns of up to 64 steps. A step can keep its own wave and cutoff.
 - USB LEVEL FULL: the recording is always at full level, MASTER only sets the speaker.
 - CLOCK AUTO: a MIDI clock at MIDI IN or over USB leads the sequencer, the arpeggiator and the delay. Start and Stop run
   the pattern.
-- MIDI controllers: 1 modulation, 70 wave, 71 emphasis, 72 release, 73 attack, 74 cutoff, 91 space, 93 ensemble, 94 delay.
+- MIDI controllers: 1 modulation, 64 sustain pedal, 70 wave, 71 emphasis, 72 release, 73 attack, 74 cutoff, 91 space, 93 ensemble, 94 delay.

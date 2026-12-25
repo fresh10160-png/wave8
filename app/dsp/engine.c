@@ -175,24 +175,35 @@ void eng_note_on(int32_t note, uint32_t vel)
     note_start(note, vel, 1);
 }
 
-void eng_note_off(int32_t note)
+void eng_notes_off(const uint32_t set[4])    /* one bit a note, all at once: a pedal lets go of several */
 {
+#define IN_SET(n) (set[(uint32_t)(n) >> 5 & 3u] >> ((uint32_t)(n) & 31u) & 1u)
     uint32_t i, k;
     for (i = k = 0; i < g.nheld; i++)
-        if (g.held[i] != note) {
+        if (!IN_SET(g.held[i])) {
             g.held[k] = g.held[i];
             g.held_v[k++] = g.held_v[i];
         }
     g.nheld = (uint8_t)k;
-    if ((P(KEYB) & 3) == 3 && k && vo[0].gate && vo[0].note == note) {   /* mono: back to the key still down */
+    if ((P(KEYB) & 3) == 3 && k && vo[0].gate && IN_SET(vo[0].note)) {   /* mono: back to the key still down */
         note_start(g.held[k - 1u], g.held_v[k - 1u], 0);
         return;
     }
     for (i = 0; i < NVOICE; i++)
-        if (vo[i].gate && vo[i].note == note) {
+        if (vo[i].gate && IN_SET(vo[i].note)) {
             vo[i].gate = 0;
             vo[i].wait = 0;
         }
+#undef IN_SET
+}
+
+void eng_note_off(int32_t note)
+{
+    uint32_t set[4] = {0, 0, 0, 0};
+    if (note < 0 || note > 127)
+        return;
+    set[note >> 5] = 1u << (note & 31);
+    eng_notes_off(set);
 }
 
 void eng_all_off(void)

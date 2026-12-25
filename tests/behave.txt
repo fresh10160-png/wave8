@@ -204,6 +204,18 @@ midi B0 4A 40
 wait 30
 midi B0 7B 00
 wait 30
+# --- the sustain pedal, from MIDI, over a key of the FM-1 and one from outside
+midi B0 40 7F
+key 5 down 100
+midi 90 43 64
+wait 60
+key 5 up
+midi 80 43 00
+wait 6000
+expect voices 2
+midi B0 40 00
+wait 6000
+expect voices 0
 # --- wide abuse: every page, every knob, while it plays
 midi 90 30 7F
 midi 90 34 7F

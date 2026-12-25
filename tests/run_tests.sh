@@ -22,6 +22,7 @@ run() {
     fi
 }
 run engine sh -c "$CC -O2 -DPLAT_HOST -Ibase/include -Iapp/dsp -o $OUT/engine_test tests/engine_test.c app/dsp/engine.c -lm && $OUT/engine_test"
+run pedal sh -c "$CC -O2 -DPLAT_HOST -Ibase/include -Iapp/dsp -o $OUT/pedal_test tests/pedal_test.c app/dsp/seq.c app/dsp/engine.c -lm && $OUT/pedal_test"
 # the update loader's screen: felucca-bsp's own test of what it says and when, on SCAN-8's file
 run update-screen sh -c "sed 's#../loader/ldr_screen.c#../../../app/loader/ldr_screen.c#' base/bsp/tests/ldr_screen_test.c > $OUT/ldr_screen_test.c && \
     $CC -Wall -Wno-unused-function -fsanitize=address,undefined -Ibase/bsp/loader -o $OUT/ldr_screen_test $OUT/ldr_screen_test.c && $OUT/ldr_screen_test"

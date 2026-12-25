@@ -13,6 +13,7 @@ extern volatile int8_t eng_p[NPARAM];       /* the program being played (the UI 
 void eng_init(void);
 void eng_note_on(int32_t note, uint32_t vel);
 void eng_note_off(int32_t note);
+void eng_notes_off(const uint32_t set[4]);   /* bit n & 31 of set[n / 32]: several at once */
 void eng_pressure(int32_t note, uint32_t v);          /* note < 0: every voice */
 void eng_bend(float x);                     /* the wheel, -1..1: the program says what it bends */
 void eng_wheel(uint32_t v);
