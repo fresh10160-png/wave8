@@ -15,6 +15,7 @@ A wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2 of 1982.
   F01..F52 use only what the Wave 2.2 had, and UW 2.
 - An arpeggiator and eight 64-step patterns whose steps keep their own wave and cutoff.
 - While a phone or computer records over USB the FM-1's speaker rests. An outside MIDI clock leads by itself.
+- A sustain pedal (MIDI CC 64) holds notes from MIDI and from the FM-1's own keys, and the arpeggiator's chord.
 
 The wavetables are SCAN-8's own, computed by [app/tools/make_tables.py](app/tools/make_tables.py). None of PPG's ROM data
 is here. [docs/ACCURACY.md](docs/ACCURACY.md) says what is rebuilt from documentation, what is estimated, and what is
@@ -25,7 +26,7 @@ different.
 Version 1.1 on a real FM-1: installed, left for another firmware, installed again, and played. Version 1.3 so far in fm1-base's
 simulator and in [fm1-emu](https://github.com/joakimeriksson/fm1-emu)'s emulation of the chip at 360 MHz with measured
 instruction times. In 1.1 eight voices with every effect took 54 % of the time there is for the sound; 1.3 ran without late
-blocks. No Wave 2.2 was at hand; public recordings of one were measured instead (docs/ACCURACY.md).
+blocks. 1.3.1's pedal was tried in both, not yet on a real FM-1. No Wave 2.2 was at hand; public recordings of one were measured instead (docs/ACCURACY.md).
 
 ## Build
 
