@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCAN-8: SCAN-8 manual</title>
-<meta name="description" content="SCAN-8 manual for SCAN-8, a firmware for the M-VAVE FM-1.">
+<title>Manual · SCAN-8</title>
+<meta name="description" content="The manual for SCAN-8, a firmware for the M-VAVE FM-1.">
 <style>
 /* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
    paper for code and callouts (CTL-1's; a firmware may restyle its site) */
@@ -83,39 +83,47 @@ nav.contents li { break-inside: avoid; }
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <div class="page">
-<main id="content" tabindex="-1">
-<a class="home" href="../">SCAN-8</a>
-<h1>SCAN-8 manual</h1>
-<p>SCAN-8 is a wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2.</p>
+<header class="site"><a class="home" href="../">SCAN-8</a><nav><a href="../emu/">Emulator</a><a href="../install/">Install</a><a href="../manual/" aria-current="page">Manual</a><a href="https://github.com/fresh10160-png/wave8">Source</a></nav></header>
+<main id="content" tabindex="-1"><h1>Manual</h1>
+<p class="lede">SCAN-8 is a wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2 of 1982. It lives on the FM-1 alone, no phone needed.</p>
+<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2><ol><li><a href="#install">Install</a></li><li><a href="#first-minutes">First minutes</a></li><li><a href="#the-controls">The controls</a></li><li><a href="#sounds">Sounds</a></li><li><a href="#patterns-and-steps">Patterns and steps</a></li><li><a href="#effects-and-the-finish">Effects and the finish</a></li><li><a href="#saving-and-files">Saving and files</a></li><li><a href="#with-other-gear">With other gear</a></li><li><a href="#close-to-the-original-and-not">Close to the original, and not</a></li><li><a href="#back-to-another-firmware">Back to another firmware</a></li></ol></nav>
 <h2 id="install">Install</h2>
-<p>Back up your own sounds from the firmware you have now: SCAN-8 can overwrite them when it saves. Connect the FM-1, switched on and at least half charged, by USB to a computer or an Android phone, open the <a href="../install/">installer</a> in Chrome or Edge, and leave the cable alone until it is done. The same page puts M-VAVE's firmware back.</p>
+<p>Back up your own sounds from the firmware you have now: SCAN-8 can overwrite them when it saves. Connect the FM-1, switched on and at least half charged, by USB to a computer or an Android phone, open the <a href="https://fresh10160-png.github.io/wave8/install/">installer</a> in Chrome or Edge, and leave the cable alone until it is done.</p>
 <div class="figs"><figure class="shot"><img src="img/update.png" alt="The update screen: the wavetable fills as SCAN-8 is written" loading="lazy"><figcaption>While SCAN-8 is being installed</figcaption></figure></div>
-<p>SCAN-8 always starts on F01. You can play during the opening picture; a key, a button or a knob ends it. Save a sound under a U number before you switch off: changes that are not saved are gone.</p>
-<h2 id="playing">Playing</h2>
-<div class="table" tabindex="0" role="region" aria-label="Table: Playing (Control, What it does)"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td>PRESETS</td><td>the sound: F01 to F64 factory, U01 to U80 yours. F01 to F20 are set after recordings of a real PPG Wave; F01 to F52 use only what it had, and UW 2</td></tr><tr><td>ALGORITHM</td><td>the wavetable (WT)</td></tr><tr><td>K1 to K4</td><td>what the bottom of the screen says</td></tr><tr><td>The same button again</td><td>the next page of that section. SELECT goes through all of them</td></tr><tr><td>OCT- with OCT+</td><td>all notes off</td></tr></tbody></table></div>
+<h2 id="first-minutes">First minutes</h2>
+<ol><li>SCAN-8 always starts on F01. You can play during the opening picture; a key, a button or a knob ends it.</li><li>Turn PRESETS for another sound: F01 to F64 are SCAN-8's, U01 to U80 yours.</li><li>Start with WAVES OSC and ENV1 WAVES. The first picks a place in the table, the second how far envelope 1 travels through it. That movement is the sound of this kind of synth.</li></ol>
 <div class="figs"><figure class="shot"><img src="img/home.png" alt="HOME: the wavetable as a landscape, the wave that sounds in white" loading="lazy"><figcaption>HOME</figcaption></figure></div>
-<p>Start with WAVES OSC and ENV1 WAVES. The first picks a place in the table, the second how far envelope 1 travels through it. That movement is the sound of this kind of synth.</p>
-<p>A table ends with four waves that every table shares: 60 triangle, 61 pulse, 62 square, 63 saw. What happens when WAVES OSC plus ENV1 WAVES reaches past them is up to UW on the EDIT page:</p>
-<ul><li>UW 0: the original's way. The sweep jumps through the four and runs on into the upper waves. An orange line on the PLAY page says so.</li><li>UW 1: the upper waves in place of the table.</li><li>UW 2: the sweep stops at wave 59 and stays in its table (not in the original). The factory sounds use this, but F02, whose second oscillator goes round as the original's does.</li></ul>
-<p>Tables 00 to 29 follow the originals number by number: the same kind of sweep, not the same waves. 30 to 37 are new.</p>
-<h2 id="the-original-s-numbers-and-codes">The original's numbers and codes</h2>
+<h2 id="the-controls">The controls</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: The controls (Control, What it does)"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td>PRESETS</td><td>the sound</td></tr><tr><td>ALGORITHM</td><td>the wavetable (WT)</td></tr><tr><td>K1 to K4</td><td>what the bottom of the screen says</td></tr><tr><td>The same button again</td><td>the next page of that section. SELECT goes through all of them</td></tr><tr><td>HOME</td><td>wave, envelope to wave, cutoff, emphasis; then the filter</td></tr><tr><td>EDIT</td><td>waves; WT UW SW DETU; keys to wave, filter and loudness (KW KF KL); the bender (BD BI)</td></tr><tr><td>ENV</td><td>ENV 1 filter and waves, ENV 2 loudness, ENV 3 pitch (EO ES) or sub waves (SW 2)</td></tr><tr><td>LFO</td><td>MOD WHEEL is the depth; MW MF ML MO MS choose where it goes</td></tr><tr><td>SEL</td><td>KEYB 0 to 3: 8, 4, 2 or 1 notes. Then touch, velocity and SEMIT 1 to 8</td></tr><tr><td>FX</td><td>ensemble, delay, space: not in the original</td></tr><tr><td>ARP</td><td>direction, rate, octaves, gate, latch</td></tr><tr><td>SEQ</td><td>the sequencer</td></tr><tr><td>GLO</td><td>the sound out, the hardware settings</td></tr><tr><td>SAVE</td><td>keep the sound (on SEQ and GLO: patterns and settings)</td></tr><tr><td>OCT- with OCT+</td><td>all notes off</td></tr></tbody></table></div>
 <p>Knobs read from 0 to 63 and switches carry the Wave 2.2's own names, so settings from its manual or a patch sheet can be typed in. The screen says what each code does.</p>
 <div class="figs"><figure class="shot"><img src="img/codes.png" alt="EDIT, second page: WT, UW, SW and DETU, each with what it does" loading="lazy"><figcaption>EDIT, second page</figcaption></figure></div>
-<div class="table" tabindex="0" role="region" aria-label="Table: The original&#x27;s numbers and codes (Button, What is there)"><table><thead><tr><th>Button</th><th>What is there</th></tr></thead><tbody><tr><td>HOME</td><td>wave, envelope to wave, cutoff, emphasis; then the filter</td></tr><tr><td>EDIT</td><td>waves; WT UW SW DETU; keys to wave, filter and loudness (KW KF KL); the bender (BD BI)</td></tr><tr><td>ENV</td><td>ENV 1 filter and waves, ENV 2 loudness, ENV 3 pitch (EO ES) or sub waves (SW 2)</td></tr><tr><td>LFO</td><td>MOD WHEEL is the depth; MW MF ML MO MS choose where it goes</td></tr><tr><td>SEL</td><td>KEYB 0 to 3: 8, 4, 2 or 1 notes. Then touch, velocity and SEMIT 1 to 8</td></tr><tr><td>FX</td><td>ensemble, delay, space: not in the original</td></tr><tr><td>ARP</td><td>direction, rate, octaves, gate, latch</td></tr></tbody></table></div>
+<h2 id="sounds">Sounds</h2>
+<p>F01 to F20 are set after recordings of a real PPG Wave; F01 to F52 use only what it had, and UW 2.</p>
+<p><strong>The tables.</strong> 00 to 29 follow the originals number by number: the same kind of sweep, not the same waves. 30 to 37 are new. A table ends with four waves that every table shares: 60 triangle, 61 pulse, 62 square, 63 saw. What happens when WAVES OSC plus ENV1 WAVES reaches past them is up to UW on the EDIT page:</p>
+<ul><li>UW 0: the original's way. The sweep jumps through the four and runs on into the upper waves. An orange line on the PLAY page says so.</li><li>UW 1: the upper waves in place of the table.</li><li>UW 2: the sweep stops at wave 59 and stays in its table (not in the original). The factory sounds use this, but F02, whose second oscillator goes round as the original's does.</li></ul>
+<p><strong>The envelopes.</strong> Envelope 2 works in decibels, as the original's amplifier did. A slow attack stays quiet for long and then rises fast. Above 52 it finishes even when you let go early.</p>
 <div class="figs"><figure class="shot"><img src="img/env.png" alt="ENV 1: straight lines with the times they take" loading="lazy"><figcaption>ENV 1</figcaption></figure></div>
-<p>SEMIT transposes each voice by itself. With KEYB 2 and 0, 3, 7, 10 one key plays a minor seventh: that is WAREHOUSE STAB. Hold SEL and turn any of them to move all eight.</p>
-<p>Envelope 2 works in decibels, as the original's amplifier did. A slow attack stays quiet for long and then rises fast. Above 52 it finishes even when you let go early.</p>
-<h2 id="hardware-settings">Hardware settings</h2>
-<div class="figs"><figure class="shot"><img src="img/hardware.png" alt="GLO, second page: TICKS, TOLERANCE and BASIS" loading="lazy"><figcaption>GLO, second page</figcaption></figure></div>
+<p><strong>One key, many notes.</strong> SEMIT transposes each voice by itself. With KEYB 2 and 0, 3, 7, 10 one key plays a minor seventh: that is WAREHOUSE STAB. Hold SEL and turn any of them to move all eight.</p>
+<p><strong>The hardware</strong> (GLO, second page):</p>
 <ul><li>TICKS: how coarsely the software moves the filter and the loudness. FINE is smooth, 40 MS, the default, is how often a real PPG Wave moves (measured on a recording), and 9 MS lies between.</li><li>TOLERANCE: how unlike the eight analog voices are.</li><li>BASIS: odd voices left, even voices right, from mono to full width.</li></ul>
-<h2 id="saving">Saving</h2>
-<p>A star beside the number means the sound was changed. Press SAVE, choose a slot with K1, write a name with K2 and K3, and press SAVE again. On the SEQ and GLO pages SAVE keeps patterns and settings. The <a href="../backup/">backup page</a> copies everything to a file.</p>
-<h2 id="sequencer">Sequencer</h2>
+<div class="figs"><figure class="shot"><img src="img/hardware.png" alt="GLO, second page: TICKS, TOLERANCE and BASIS" loading="lazy"><figcaption>GLO, second page</figcaption></figure></div>
+<h2 id="patterns-and-steps">Patterns and steps</h2>
 <p>Eight patterns of up to 64 steps. A step can keep its own wave and cutoff.</p>
-<div class="table" tabindex="0" role="region" aria-label="Table: Sequencer (How, What to do)"><table><thead><tr><th>How</th><th>What to do</th></tr></thead><tbody><tr><td>Step by step</td><td>while stopped: REC, then play notes or chords. SEL is a rest. REC ends it</td></tr><tr><td>Live</td><td>PLAY, then REC and play. Turns of WAVES OSC and CUTOFF are recorded too</td></tr><tr><td>By hand</td><td>on the SEQ page the 16 white keys switch the 16 steps. Hold one and turn K1 to K4: note, gate, wave, cutoff</td></tr><tr><td>Bars</td><td>OCT- and OCT+, or the first four black keys</td></tr><tr><td>Clear</td><td>SEL twice on the SEQ page</td></tr></tbody></table></div>
+<div class="table" tabindex="0" role="region" aria-label="Table: Patterns and steps (How, What to do)"><table><thead><tr><th>How</th><th>What to do</th></tr></thead><tbody><tr><td>Step by step</td><td>while stopped: REC, then play notes or chords. SEL is a rest. REC ends it</td></tr><tr><td>Live</td><td>PLAY, then REC and play. Turns of WAVES OSC and CUTOFF are recorded too</td></tr><tr><td>By hand</td><td>on the SEQ page the 16 white keys switch the 16 steps. Hold one and turn K1 to K4: note, gate, wave, cutoff</td></tr><tr><td>Bars</td><td>OCT- and OCT+, or the first four black keys</td></tr><tr><td>Clear</td><td>SEL twice on the SEQ page</td></tr></tbody></table></div>
 <div class="figs"><figure class="shot"><img src="img/steprec.png" alt="Recording step by step" loading="lazy"><figcaption>Recording step by step</figcaption></figure></div>
-<h2 id="with-a-phone-and-other-gear">With a phone and other gear</h2>
-<ul><li>SPEAKER AUTO (GLO): while a phone or computer takes the sound over USB, the FM-1's speaker and headphone output rest. Choose ON when the FM-1 also feeds another device through its headphone output.</li><li>USB LEVEL FULL: the recording is always at full level, MASTER only sets the speaker.</li><li>CLOCK AUTO: a MIDI clock at MIDI IN or over USB leads the sequencer, the arpeggiator and the delay. Start and Stop run the pattern.</li><li>MIDI controllers: 1 modulation, 64 sustain pedal, 70 wave, 71 emphasis, 72 release, 73 attack, 74 cutoff, 91 space, 93 ensemble, 94 delay.</li></ul>
+<h2 id="effects-and-the-finish">Effects and the finish</h2>
+<p>FX has an ensemble, a delay and SPACE, a room. The original had none of them, and F01 to F52 do without.</p>
+<h2 id="saving-and-files">Saving and files</h2>
+<p>A star beside the number means the sound was changed: save it before you switch off, changes that are not saved are gone. Press SAVE, choose a slot with K1, write a name with K2 and K3, and press SAVE again. On the SEQ and GLO pages SAVE keeps patterns and settings.</p>
+<p>The <a href="https://fresh10160-png.github.io/wave8/backup/">backup page</a> copies your sounds, patterns and settings to a file, and back.</p>
+<h2 id="with-other-gear">With other gear</h2>
+<ul><li>SPEAKER AUTO (GLO): while a phone or computer takes the sound over USB, the FM-1's speaker and headphone output rest. Choose ON when the FM-1 also feeds another device through its headphone output.</li><li>USB LEVEL FULL: the recording is always at full level, MASTER only sets the speaker.</li><li>CLOCK AUTO: a MIDI clock at MIDI IN or over USB leads the sequencer, the arpeggiator and the delay. Start and Stop run the pattern.</li><li>MIDI controllers: 1 modulation, 64 sustain pedal, 70 wave, 71 emphasis, 72 release, 73 attack, 74 cutoff, 91 space, 93 ensemble, 94 delay. The pedal also holds what you play on the FM-1's own keys, and the arpeggiator's chord.</li></ul>
+<h2 id="close-to-the-original-and-not">Close to the original, and not</h2>
+<ul><li><strong>Rebuilt from what is documented:</strong> the 184 kHz clock, two oscillators that take turns at one converter, straight envelopes, the filter's kind, the codes and ranges.</li><li><strong>Set after recordings</strong> of a real PPG Wave: F01 to F20, the 40 ms ticks, the detunings.</li><li><strong>Not PPG's:</strong> the wavetables are computed after published descriptions. None of PPG's ROM data is here.</li><li><strong>Different:</strong> one sound at a time, no splits and no eight-track sequencer. No Wave 2.2 was at hand.</li></ul>
+<p><a href="https://github.com/fresh10160-png/wave8/blob/main/docs/ACCURACY.md">More about it</a>.</p>
+<h2 id="back-to-another-firmware">Back to another firmware</h2>
+<p>The <a href="https://fresh10160-png.github.io/wave8/install/">installer</a> puts M-VAVE's own firmware back; any other FM-1 firmware goes on from its own page.</p>
+<p>SCAN-8 is not affiliated with PPG, Waldorf or M-VAVE. You install it at your own risk.</p>
 </main>
 </div>
 </body>
