@@ -6,7 +6,8 @@ A wavetable synth for the M-VAVE FM-1, after the PPG Wave 2.2 of 1982.
 
 **[Install](https://fresh10160-png.github.io/wave8/install/)** from Chrome or Edge, Android included, with the FM-1 on USB ·
 **[Try it in the browser](https://fresh10160-png.github.io/wave8/emu/)** ·
-**[Manual](https://fresh10160-png.github.io/wave8/manual/)**
+**[Manual](https://fresh10160-png.github.io/wave8/manual/)** ·
+**[All of the playground](https://ungiftedkids.github.io/)**
 
 - Eight voices of two 8-bit wavetable oscillators, clocked at 184 kHz as the original's are, taking turns at one converter.
 - Straight software envelopes that bend in the filter and the amplifier, and an SSM 2044 type ladder filter.

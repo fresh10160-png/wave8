@@ -10,12 +10,14 @@ This is version {{VERSION}}. You install it at your own risk, and the installer 
 
 - [Try it in the browser](emu/). It runs the same code as the FM-1, with sound.
 - [Install](install/) it from Chrome or Edge, Android included, with the FM-1 connected by USB.
-- The [Manual](manual/) explains the sound, the screen, the sequencer and the settings.
+- The [Manual](manual/) goes from the first minutes to every page: the sounds, the codes, the sequencer, MIDI.
 - [Back up or restore](backup/) your sounds, patterns and settings.
-- [Download {{PKG}}](firmware/{{PKG}}).
+- [Download {{PKG}}](https://github.com/fresh10160-png/wave8/releases/download/v{{VERSION}}/{{PKG}}).
 - The [Source](https://github.com/fresh10160-png/wave8) is under MPL-2.0, built on fm1-base and felucca-bsp.
   [How close it is to a Wave 2.2](https://github.com/fresh10160-png/wave8/blob/main/docs/ACCURACY.md) lists what is rebuilt,
   estimated and different.
+
+It lives in [fresh's playground for ungifted kids](https://ungiftedkids.github.io/), with another synth, three grooveboxes and more.
 
 The wavetables are SCAN-8's own; none of PPG's data is in it. PPG, Waldorf, M-VAVE and FM-1 are names of their owners.
 SCAN-8 is not affiliated with any of them.
