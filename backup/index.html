@@ -25,6 +25,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backup · SCAN-8</title>
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14215e">
 <meta name="description" content="Save what an FM-1 running SCAN-8 keeps to a file, and load them back later. It works in Chrome or Edge.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
@@ -72,10 +74,13 @@ ul.ports li { display: flex; gap: .6rem; align-items: center; margin: 0 0 .4rem;
 .ask p { color: var(--ink); }
 kbd { font: 600 .9em "Barlow Semi Condensed", "Barlow", sans-serif; border: 1px solid var(--rule); border-bottom-width: 2px;
       border-radius: 4px; padding: 0 .3em; background: var(--ground); }
+:root, :root:not([data-theme="light"]) { --ground: #0b1541; --ink: #f1f5ff; --muted: #b4c3ec; --rule: #2b3f8e; --accent: #7fcbff; --accent-ink: #7fcbff; --on-accent: #050c2c; --teal: #7fcbff; --card: #030820; --bad: #ffb0a2; --focus: #f1f5ff; color-scheme: dark; }
+button, label.pick { border-radius: 7px; padding: .7em 1.3em; } .card { border-radius: 8px; }
 </style>
 </head>
 <body>
 <main>
+<p><a href="../">SCAN-8</a></p>
 <h1>Back up SCAN-8</h1>
 <p class="lede">Save what SCAN-8 keeps to a file on this computer, and load them back later. Connect the FM-1 with a USB
 cable. This page works in Chrome or Edge, and there is nothing to install.</p>
