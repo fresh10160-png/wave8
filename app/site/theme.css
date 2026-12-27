@@ -1,8 +1,4 @@
 /* SCAN-8's pages, in the colours of its own screen, on the skeleton the playground's other firmwares have. SPDX-License-Identifier: MPL-2.0 */
-@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(FONTS/Barlow-400.woff2) format("woff2"); }
-@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(FONTS/Barlow-600.woff2) format("woff2"); }
-@font-face { font-family: BarlowSC; font-weight: 600; font-display: swap; src: url(FONTS/BarlowSemiCondensed-600.woff2) format("woff2"); }
-@font-face { font-family: BarlowSC; font-weight: 700; font-display: swap; src: url(FONTS/BarlowSemiCondensed-700.woff2) format("woff2"); }
 :root { --ground: #050c2c; --hi: #14215e; --glass: #030820; --edge: #2b3f8e; --cap: linear-gradient(#26367a, #17235a 55%, #101a47); --print: #f1f5ff; --soft: #b4c3ec; --hot: #7fcbff; --ink: #050c2c; color-scheme: dark; }
 * { box-sizing: border-box; }
 html { background: var(--ground); }
