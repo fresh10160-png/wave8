@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAN-8: a wavetable synth for the M-VAVE FM-1</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta name="description" content="Eight voices of two 8-bit oscillators, after the PPG Wave 2.2 of 1982. No phone needed: the FM-1 is the whole instrument. Free and open source.">
+<meta name="theme-color" content="#14215e">
+<meta property="og:title" content="SCAN-8">
+<meta property="og:description" content="A wavetable synth, all of it in the FM-1.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fresh10160-png.github.io/wave8/">
+<meta property="og:image" content="https://fresh10160-png.github.io/wave8/img/poster.png">
+<style>
+/*THEME*/</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+  <div class="top"><b>SCAN-8</b><a href="https://github.com/fresh10160-png/wave8">Source</a></div>
+  <div class="front">
+    <div class="win"><canvas id="win" width="1200" height="525" role="img" aria-label="SCAN-8's wavetable drawn as a landscape, the wave that sounds in white"></canvas></div>
+    <div class="name"><span>SCAN-8</span><small><i>VERSION</i>{{VERSION}}</small></div>
+  </div>
+  <h1>A wavetable synth, all of it in the FM-1</h1>
+  <p class="lede">Eight voices of two 8-bit oscillators, after the PPG Wave 2.2 of 1982. No phone needed: the FM-1 is the whole instrument.</p>
+  <div class="keys"><a class="key on" href="install/">Install</a><a class="key" href="emu/">Try it in the browser</a></div>
+</div></header>
+<main class="wrap">
+  <section class="sec"><h2 class="tag">Put it together</h2>
+    <div class="steps">
+      <div><h3><span class="num">1</span> Firmware</h3><p>Put SCAN-8 on the FM-1 from Chrome or Edge, on a phone or on a computer.</p><a class="key" href="install/">Open the installer</a></div>
+      <div><h3><span class="num">2</span> Play</h3><p>Turn PRESETS for a sound, then WAVES OSC and ENV1 WAVES. The travel through the table is the sound of this kind of synth.</p><a class="key" href="manual/">Read the manual</a></div>
+      <div><h3><span class="num">3</span> Keep</h3><p>Save your sounds, patterns and settings to a file, and put them back.</p><a class="key" href="backup/">Open the backup</a></div>
+    </div>
+  </section>
+  <section class="sec"><h2 class="tag">One instrument</h2>
+    <div class="shots"><img src="manual/img/home.png" width="240" height="240" loading="lazy" alt="The wavetable as a landscape, the wave that sounds in white"><img src="manual/img/codes.png" width="240" height="240" loading="lazy" alt="The codes WT, UW, SW and DETU, each with what it does"><img src="manual/img/steprec.png" width="240" height="240" loading="lazy" alt="The sequencer"></div>
+    <div class="two">
+      <div><h3>Waves you travel through</h3><p>38 wavetables of 64 waves. An envelope moves through them while the note sounds.</p></div>
+      <div><h3>The clock of the original</h3><p>Two oscillators a voice at 184 kHz, taking turns at one 8-bit converter.</p></div>
+      <div><h3>Envelopes in straight lines</h3><p>They bend only in the filter and the amplifier. The filter is a ladder that sings.</p></div>
+      <div><h3>64 sounds, room for 80</h3><p>Twenty were set until they measured like recordings of a real PPG Wave.</p></div>
+      <div><h3>Steps that keep their wave</h3><p>Eight patterns of 64 steps, each step with its own wave and cutoff. And an arpeggiator.</p></div>
+      <div><h3>It speaks in codes</h3><p>WT, SW, KW, KF, DETU, and knobs from 0 to 63, each with a line on what it does.</p></div>
+    </div>
+  </section>
+  <section class="sec"><h2 class="tag">How close to a Wave 2.2</h2><dl>
+    <dt>Documented</dt><dd>The clock, the converter, the shape of the envelopes, the codes and their ranges.</dd>
+    <dt>Measured</dt><dd>91 public recordings of a real PPG Wave: the steps of its software, the detuning, the release, and the tone of F01 to F20.</dd>
+    <dt>Estimated</dt><dd>How long each knob step lasts, the drive into the filter, how much the voices differ. No Wave 2.2 was at hand. <a href="https://github.com/fresh10160-png/wave8/blob/main/docs/ACCURACY.md">All of it</a>.</dd>
+    <dt>Not PPG's</dt><dd>None of its data is in it. The wavetables are computed here, after published descriptions of the originals.</dd>
+    <dt>Tested</dt><dd>Version 1.1 was installed and played on a real FM-1. 1.3.1 so far in a simulator and on an emulation of the chip.</dd>
+  </dl></section>
+  <section class="sec"><h2 class="tag">Two synths</h2>
+    <p>Old synths, rebuilt inside the FM-1. Its keys, its four knobs and its screen are all there is. Free, open, one synth at a time.</p>
+    <div class="boxes">
+      <a href="#top"><b>SCAN-8</b><span class="small">After the PPG Wave 2.2 of 1982. You are here.</span></a>
+      <a href="https://fresh10160-png.github.io/dco8/"><b>DCO-8</b><span class="small">After the Kawai SX-240 of 1984.</span></a>
+    </div>
+    <p style="margin-top:20px">They live in <a href="https://ungiftedkids.github.io/">fresh's playground for ungifted kids</a>, with three grooveboxes, a tape recorder and Bitey, which needs only the phone.</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <nav aria-label="Pages"><a href="install/">Install</a><a href="emu/">Emulator</a><a href="manual/">Manual</a><a href="https://github.com/fresh10160-png/wave8">Source</a><a href="https://github.com/fresh10160-png/wave8/releases/download/v{{VERSION}}/{{PKG}}">{{PKG}}</a></nav>
+  <p class="small">You install it at your own risk; the installer can put M-VAVE's own firmware back. MPL-2.0. Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. PPG, Waldorf, M-VAVE and FM-1 are names of their owners. SCAN-8 is not affiliated with any of them.</p>
+</div></footer>
+<script>
+/*WINDOW*/
+if (still) paint(rest); else { const t0 = performance.now(), go = t => { const u = Math.min(1, (t - t0) / D); run(Math.max(0, u)); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }
+</script>
+</body>
+</html>

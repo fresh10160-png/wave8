@@ -6,5 +6,6 @@ cd "$(dirname "$0")/../.."
 V="$1"; O="$2"
 [ -e "$O" ] && { echo "$O exists"; exit 1; }
 "${PYTHON:-python3}" base/tools/make_site.py app "app/build/scan-8-$V.fwsc" "$V" "$O"
+rm -rf "$O/emu/o2" "$O/emu/web"
 touch "$O/.nojekyll"
-"${PYTHON:-python3}" app/tools/site_texts.py "$O"
+"${PYTHON:-python3}" app/tools/site_texts.py "$V" "$O"
